@@ -1,0 +1,27 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Trained models (rebuilt by the pipeline)
+*.joblib
+
+# Documents (report, drafts, forms, slides) are not part of the code
+*.docx
+*.doc
+*.pdf
+*.pptx
+*.ppt
+*.xlsx
+~$*
+
+# Local tooling and OS files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,6 @@
+app,level,check,probe,page,param,url,method,zap_alert,zap_seconds,label,label_source
+juiceshop,default,sqli,sqli:zap,/rest/products/search,q,http://juiceshop:3000/rest/products/search?q=apple%27,GET,SQL Injection,10.0,1,key
+juiceshop,default,header,header:content-security-policy,/,content-security-policy,http://juiceshop:3000/,GET,Content Security Policy (CSP) Header Not Set,10.0,1,direct
+juiceshop,default,header,header:content-security-policy,/api,content-security-policy,http://juiceshop:3000/api,GET,Content Security Policy (CSP) Header Not Set,10.0,1,direct
+juiceshop,default,header,header:content-security-policy,/redirect,content-security-policy,http://juiceshop:3000/redirect?to=home,GET,Content Security Policy (CSP) Header Not Set,10.0,1,direct
+juiceshop,default,header,header:content-security-policy,/rest/user,content-security-policy,http://juiceshop:3000/rest/user,GET,Content Security Policy (CSP) Header Not Set,10.0,1,direct

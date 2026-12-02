@@ -1,0 +1,80 @@
+env:
+  contexts:
+  - name: lab
+    urls:
+    - http://juiceshop:3000/
+    includePaths:
+    - http://juiceshop:3000.*
+    excludePaths:
+    - http://juiceshop:3000.*logout.*
+    - http://juiceshop:3000.*logoff.*
+    - http://juiceshop:3000.*signout.*
+    - http://juiceshop:3000.*setup.*
+    - http://juiceshop:3000.*security\.php.*
+    - http://juiceshop:3000.*csrf.*
+    - http://juiceshop:3000.*captcha.*
+    - http://juiceshop:3000.*upload.*
+    - http://juiceshop:3000.*exec.*
+    - http://juiceshop:3000.*passw.*
+    - http://juiceshop:3000.*delete.*
+    - http://juiceshop:3000.*reset.*
+    - http://juiceshop:3000.*/run\b.*
+    - http://juiceshop:3000.*command.*
+    - http://juiceshop:3000.*\bcmd\b.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: replacer
+  rules:
+  - description: same session and security level as wsscan
+    url: .*
+    matchType: req_header
+    matchString: Cookie
+    matchRegex: false
+    replacementString: ''
+- type: requestor
+  requests:
+  - url: http://juiceshop:3000/rest/products/search?q=apple
+    method: GET
+  - url: http://juiceshop:3000/rest/user/security-question?email=jim@juice-sh.op
+    method: GET
+  - url: http://juiceshop:3000/api/Challenges/?name=Score%20Board
+    method: GET
+  - url: http://juiceshop:3000/api/Products?name=apple
+    method: GET
+  - url: http://juiceshop:3000/redirect?to=home
+    method: GET
+- type: spider
+  parameters:
+    context: lab
+    url: http://juiceshop:3000/
+    maxDuration: 5
+    maxDepth: 1
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: activeScan
+  parameters:
+    context: lab
+    maxScanDurationInMins: 20
+  policyDefinition:
+    defaultStrength: medium
+    defaultThreshold: 'off'
+    rules:
+    - id: 40012
+      name: Cross Site Scripting (Reflected)
+      strength: medium
+      threshold: medium
+    - id: 40018
+      name: SQL Injection
+      strength: medium
+      threshold: medium
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk
+    reportFile: zap-juiceshop-default-run1

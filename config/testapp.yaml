@@ -1,0 +1,11 @@
+# Demo configuration: scans the tiny test application at three security levels.
+# Start it first:  .venv/bin/python testapp/app.py --port 5055
+# These results only show that the pipeline works. They are NOT project results.
+data_dir: data_testapp
+results_dir: results_testapp
+answer_keys: answer_keys
+runs: 1
+targets:
+  - {app: testapp, level: low,        start_url: "http://127.0.0.1:5055/", cookies: {security: low}}
+  - {app: testapp, level: medium,     start_url: "http://127.0.0.1:5055/", cookies: {security: medium}}
+  - {app: testapp, level: impossible, start_url: "http://127.0.0.1:5055/", cookies: {security: impossible}}

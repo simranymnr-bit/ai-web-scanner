@@ -1,0 +1,76 @@
+env:
+  contexts:
+  - name: lab
+    urls:
+    - http://dvwa/index.php
+    includePaths:
+    - http://dvwa.*
+    excludePaths:
+    - http://dvwa.*logout.*
+    - http://dvwa.*logoff.*
+    - http://dvwa.*signout.*
+    - http://dvwa.*setup.*
+    - http://dvwa.*security\.php.*
+    - http://dvwa.*csrf.*
+    - http://dvwa.*captcha.*
+    - http://dvwa.*upload.*
+    - http://dvwa.*exec.*
+    - http://dvwa.*passw.*
+    - http://dvwa.*delete.*
+    - http://dvwa.*reset.*
+    - http://dvwa.*/run\b.*
+    - http://dvwa.*command.*
+    - http://dvwa.*\bcmd\b.*
+    - http://dvwa.*login\.php.*
+    - http://dvwa.*phpinfo.*
+    - http://dvwa.*instructions.*
+    - http://dvwa.*about\.php.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: replacer
+  rules:
+  - description: same session and security level as wsscan
+    url: .*
+    matchType: req_header
+    matchString: Cookie
+    matchRegex: false
+    replacementString: PHPSESSID=0b11de44319dbf9a53eb9edb5a30f8da; security=impossible
+- type: requestor
+  requests:
+  - url: http://dvwa/vulnerabilities/sqli/session-input.php
+    method: GET
+- type: spider
+  parameters:
+    context: lab
+    url: http://dvwa/index.php
+    maxDuration: 5
+    maxDepth: 3
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: activeScan
+  parameters:
+    context: lab
+    maxScanDurationInMins: 20
+  policyDefinition:
+    defaultStrength: medium
+    defaultThreshold: 'off'
+    rules:
+    - id: 40012
+      name: Cross Site Scripting (Reflected)
+      strength: medium
+      threshold: medium
+    - id: 40018
+      name: SQL Injection
+      strength: medium
+      threshold: medium
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk
+    reportFile: zap-dvwa-impossible-run3

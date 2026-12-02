@@ -1,0 +1,26 @@
+app,level,check,probe,page,param,url,method,zap_alert,zap_seconds,label,label_source
+webgoat,default,sqli,sqli:zap,/WebGoat/start.mvc,lang,http://webgoat:8080/WebGoat/start.mvc?lang=%27,GET,SQL Injection,3.6666666666666665,0,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/assignment5b,login_count,http://webgoat:8080/WebGoat/SqlInjection/assignment5b,POST,SQL Injection,3.6666666666666665,0,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/assignment5b,userid,http://webgoat:8080/WebGoat/SqlInjection/assignment5b,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/attack10,action_string,http://webgoat:8080/WebGoat/SqlInjection/attack10,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/attack8,auth_tan,http://webgoat:8080/WebGoat/SqlInjection/attack8,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/attack8,name,http://webgoat:8080/WebGoat/SqlInjection/attack8,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/attack9,auth_tan,http://webgoat:8080/WebGoat/SqlInjection/attack9,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjectionAdvanced/attack6a,userid_6a,http://webgoat:8080/WebGoat/SqlInjectionAdvanced/attack6a,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlOnlyInputValidation/attack,userid_sql_only_input_validation,http://webgoat:8080/WebGoat/SqlOnlyInputValidation/attack,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlOnlyInputValidationOnKeywords/attack,userid_sql_only_input_validation_on_keywords,http://webgoat:8080/WebGoat/SqlOnlyInputValidationOnKeywords/attack,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/assignment5a,account,http://webgoat:8080/WebGoat/SqlInjection/assignment5a,POST,SQL Injection,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjectionMitigations/servers,column,http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=%27,GET,SQL Injection - Hypersonic SQL,3.6666666666666665,1,key
+webgoat,default,sqli,sqli:zap,/WebGoat/SqlInjection/attack9,name,http://webgoat:8080/WebGoat/SqlInjection/attack9,POST,SQL Injection - Hypersonic SQL,3.6666666666666665,1,key
+webgoat,default,header,header:content-security-policy,,content-security-policy,http://webgoat:8080,GET,Content Security Policy (CSP) Header Not Set,3.6666666666666665,1,direct
+webgoat,default,header,header:content-security-policy,/WebGoat/start.mvc,content-security-policy,http://webgoat:8080/WebGoat/start.mvc,GET,Content Security Policy (CSP) Header Not Set,3.6666666666666665,1,direct
+webgoat,default,header,header:content-security-policy,/WebGoat/start.mvc,content-security-policy,http://webgoat:8080/WebGoat/start.mvc?lang=en,GET,Content Security Policy (CSP) Header Not Set,3.6666666666666665,1,direct
+webgoat,default,header,header:content-security-policy,/robots.txt,content-security-policy,http://webgoat:8080/robots.txt,GET,Content Security Policy (CSP) Header Not Set,3.6666666666666665,1,direct
+webgoat,default,header,header:content-security-policy,/sitemap.xml,content-security-policy,http://webgoat:8080/sitemap.xml,GET,Content Security Policy (CSP) Header Not Set,3.6666666666666665,1,direct
+webgoat,default,header,header:x-frame-options,/WebGoat/start.mvc,x-frame-options,http://webgoat:8080/WebGoat/start.mvc,GET,Missing Anti-clickjacking Header,3.6666666666666665,1,direct
+webgoat,default,header,header:x-frame-options,/WebGoat/start.mvc,x-frame-options,http://webgoat:8080/WebGoat/start.mvc?lang=en,GET,Missing Anti-clickjacking Header,3.6666666666666665,1,direct
+webgoat,default,header,header:x-content-type-options,/WebGoat/CrossSiteScripting/attack5a,x-content-type-options,http://webgoat:8080/WebGoat/CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=4128%203214%200002%201999&field2=111,GET,X-Content-Type-Options Header Missing,3.6666666666666665,1,direct
+webgoat,default,header,header:x-content-type-options,/WebGoat/SqlInjectionMitigations/servers,x-content-type-options,http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id,GET,X-Content-Type-Options Header Missing,3.6666666666666665,1,direct
+webgoat,default,header,header:x-content-type-options,/WebGoat/SqlInjection/assignment5a,x-content-type-options,http://webgoat:8080/WebGoat/SqlInjection/assignment5a,POST,X-Content-Type-Options Header Missing,3.6666666666666665,1,direct
+webgoat,default,header,header:x-content-type-options,/WebGoat/SqlInjection/assignment5b,x-content-type-options,http://webgoat:8080/WebGoat/SqlInjection/assignment5b,POST,X-Content-Type-Options Header Missing,3.6666666666666665,1,direct
+webgoat,default,header,header:x-content-type-options,/WebGoat/SqlInjection/attack8,x-content-type-options,http://webgoat:8080/WebGoat/SqlInjection/attack8,POST,X-Content-Type-Options Header Missing,3.6666666666666665,1,direct

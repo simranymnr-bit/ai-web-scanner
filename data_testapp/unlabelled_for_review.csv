@@ -1,0 +1,1 @@
+check,page,param,location,method,url,probe,reflected,raw_special,encoded_special,reflection_count,context,content_is_html,status,base_status,status_changed,status_5xx,len_change_ratio,time_delta,db_error_family,new_db_error,strict,severity,detail,scan_id,app,level,label,label_source

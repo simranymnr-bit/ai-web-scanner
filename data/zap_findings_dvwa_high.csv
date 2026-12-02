@@ -1,0 +1,36 @@
+app,level,check,probe,page,param,url,method,zap_alert,zap_seconds,label,label_source
+dvwa,high,xss,xss:zap,/vulnerabilities/xss_r/,name,http://dvwa/vulnerabilities/xss_r/?name=%3C%2Fpre%3E%3Cimg+src%3Dx+onerror%3Dprompt%28%29%3E%3Cpre%3E,GET,Cross Site Scripting (Reflected),3.3333333333333335,1,key
+dvwa,high,xss,xss:zap,/vulnerabilities/sqli/session-input.php,id,http://dvwa/vulnerabilities/sqli/session-input.php,POST,Cross Site Scripting (Reflected),3.3333333333333335,1,key
+dvwa,high,xss,xss:zap,/vulnerabilities/xss_s/,txtName,http://dvwa/vulnerabilities/xss_s/,POST,Cross Site Scripting (Reflected),3.3333333333333335,1,key
+dvwa,high,sqli,sqli:zap,/vulnerabilities/cryptography/,token,http://dvwa/vulnerabilities/cryptography/?token=%7B%22token%22%3A%22PhQwGVA3q%2BT2mT%2BL3Pe5Vg%3D%3D%22%2C%22iv%22%3A%22MTIzNDU2NzgxMjM0NTY3OA%3D%3D%22%7D+AND+1%3D1+--+,GET,SQL Injection,3.3333333333333335,0,key
+dvwa,high,sqli,sqli:zap,/vulnerabilities/csp/,,http://dvwa/vulnerabilities/csp/,POST,SQL Injection,3.3333333333333335,0,key
+dvwa,high,sqli,sqli:zap,/vulnerabilities/javascript/,token,http://dvwa/vulnerabilities/javascript/,POST,SQL Injection,3.3333333333333335,,unlabelled
+dvwa,high,sqli,sqli:zap,/vulnerabilities/xss_s/,btnSign,http://dvwa/vulnerabilities/xss_s/,POST,SQL Injection,3.3333333333333335,0,key
+dvwa,high,sqli,sqli:zap,/vulnerabilities/xss_s/,txtName,http://dvwa/vulnerabilities/xss_s/,POST,SQL Injection,3.3333333333333335,0,key
+dvwa,high,header,header:content-security-policy,,content-security-policy,http://dvwa,GET,Content Security Policy (CSP) Header Not Set,3.3333333333333335,1,direct
+dvwa,high,header,header:content-security-policy,/index.php,content-security-policy,http://dvwa/index.php,GET,Content Security Policy (CSP) Header Not Set,3.3333333333333335,1,direct
+dvwa,high,header,header:content-security-policy,/sitemap.xml,content-security-policy,http://dvwa/sitemap.xml,GET,Content Security Policy (CSP) Header Not Set,3.3333333333333335,1,direct
+dvwa,high,header,header:content-security-policy,/vulnerabilities/,content-security-policy,http://dvwa/vulnerabilities/,GET,Content Security Policy (CSP) Header Not Set,3.3333333333333335,1,direct
+dvwa,high,header,header:content-security-policy,/vulnerabilities/sqli/session-input.php,content-security-policy,http://dvwa/vulnerabilities/sqli/session-input.php,GET,Content Security Policy (CSP) Header Not Set,3.3333333333333335,1,direct
+dvwa,high,header,header:x-frame-options,,x-frame-options,http://dvwa,GET,Missing Anti-clickjacking Header,3.3333333333333335,1,direct
+dvwa,high,header,header:x-frame-options,/,x-frame-options,http://dvwa/,GET,Missing Anti-clickjacking Header,3.3333333333333335,1,direct
+dvwa,high,header,header:x-frame-options,/index.php,x-frame-options,http://dvwa/index.php,GET,Missing Anti-clickjacking Header,3.3333333333333335,1,direct
+dvwa,high,header,header:x-frame-options,/vulnerabilities/brute/,x-frame-options,http://dvwa/vulnerabilities/brute/,GET,Missing Anti-clickjacking Header,3.3333333333333335,1,direct
+dvwa,high,header,header:x-frame-options,/vulnerabilities/sqli/session-input.php,x-frame-options,http://dvwa/vulnerabilities/sqli/session-input.php,GET,Missing Anti-clickjacking Header,3.3333333333333335,1,direct
+dvwa,high,cookie,cookie:httponly,/vulnerabilities/weak_id/,dvwaSession,http://dvwa/vulnerabilities/weak_id/,POST,Cookie No HttpOnly Flag,3.3333333333333335,1,direct
+dvwa,high,cookie,cookie:samesite,/vulnerabilities/weak_id/,dvwaSession,http://dvwa/vulnerabilities/weak_id/,POST,Cookie without SameSite Attribute,3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,,version-disclosure,http://dvwa,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/,version-disclosure,http://dvwa/,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/index.php,version-disclosure,http://dvwa/index.php,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/vulnerabilities/brute/,version-disclosure,http://dvwa/vulnerabilities/brute/,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/vulnerabilities/sqli/session-input.php,version-disclosure,http://dvwa/vulnerabilities/sqli/session-input.php,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/robots.txt,version-disclosure,http://dvwa/robots.txt,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/sitemap.xml,version-disclosure,http://dvwa/sitemap.xml,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/vulnerabilities,version-disclosure,http://dvwa/vulnerabilities,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/vulnerabilities/sqli,version-disclosure,http://dvwa/vulnerabilities/sqli,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",3.3333333333333335,1,direct
+dvwa,high,header,header:version-disclosure,/vulnerabilities/sqli/session-input.php,version-disclosure,http://dvwa/vulnerabilities/sqli/session-input.php,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",3.3333333333333335,1,direct
+dvwa,high,header,header:x-content-type-options,,x-content-type-options,http://dvwa,GET,X-Content-Type-Options Header Missing,3.3333333333333335,1,direct
+dvwa,high,header,header:x-content-type-options,/favicon.ico,x-content-type-options,http://dvwa/favicon.ico,GET,X-Content-Type-Options Header Missing,3.3333333333333335,1,direct
+dvwa,high,header,header:x-content-type-options,/index.php,x-content-type-options,http://dvwa/index.php,GET,X-Content-Type-Options Header Missing,3.3333333333333335,1,direct
+dvwa,high,header,header:x-content-type-options,/robots.txt,x-content-type-options,http://dvwa/robots.txt,GET,X-Content-Type-Options Header Missing,3.3333333333333335,1,direct
+dvwa,high,header,header:x-content-type-options,/vulnerabilities/sqli/session-input.php,x-content-type-options,http://dvwa/vulnerabilities/sqli/session-input.php,GET,X-Content-Type-Options Header Missing,3.3333333333333335,1,direct

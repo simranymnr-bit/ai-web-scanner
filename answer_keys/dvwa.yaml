@@ -1,0 +1,64 @@
+# Answer key for DVWA. Checked against the source code of the image used in the
+# experiments (ghcr.io/digininja/dvwa, built 2026-10-18, digest
+# sha256:8029450682bd...), files vulnerabilities/<name>/source/<level>.php.
+#
+# Written labelling rule, used for every entry and every unclear case:
+#   XSS  is real if the parameter reaches the HTML response without encoding,
+#        in a way that lets a script run under the page's own CSP.
+#   SQLi is real if the parameter reaches an SQL query without a prepared
+#        statement and the escaping used does not stop it.
+#   Anything else on a listed page is a false positive.
+# A candidate on a page listed here is real only if its page, parameter and
+# type match an entry that is vulnerable at that level. Pages not listed are
+# left unlabelled and saved to data/unlabelled_for_review.csv for manual checking.
+app: dvwa
+levels: [low, medium, high, impossible]
+entries:
+  # Reflected XSS: low no filter, medium removes "<script>", high removes
+  # script patterns with a regex, impossible HTML-encodes the output.
+  - {page: /vulnerabilities/xss_r/, param: name, type: xss, vulnerable_levels: [low, medium, high]}
+  # Stored XSS (the guestbook shows the stored entry on the next page).
+  # Name field: filtered but bypassable up to high. Message: encoded from medium.
+  - {page: /vulnerabilities/xss_s/, param: txtName,    type: xss, vulnerable_levels: [low, medium, high]}
+  - {page: /vulnerabilities/xss_s/, param: mtxMessage, type: xss, vulnerable_levels: [low]}
+  # SQL injection: low quoted GET parameter, medium unquoted POST parameter
+  # (escaping does not help). At high the input moves to session-input.php.
+  # Impossible uses prepared statements.
+  - {page: /vulnerabilities/sqli/, param: id, type: sqli, vulnerable_levels: [low, medium]}
+  - {page: /vulnerabilities/sqli/session-input.php, param: id, type: sqli, vulnerable_levels: [high]}
+  # Found while checking the source: session-input.php prints "Session ID: {id}"
+  # without encoding, whatever the security level, so it is reflected XSS everywhere.
+  - {page: /vulnerabilities/sqli/session-input.php, param: id, type: xss, vulnerable_levels: [low, medium, high, impossible]}
+  # Blind SQL injection: the parameter is injectable at low and medium (at
+  # high the value comes from a cookie instead).
+  - {page: /vulnerabilities/sqli_blind/, param: id, type: sqli, vulnerable_levels: [low, medium]}
+
+  # --- Added after the first scan: pages found by the crawler that are not
+  # --- XSS/SQLi challenges, checked against their source with the rule above.
+  # Brute force login: the username goes into the query unescaped at low only
+  # (medium and high use mysqli_real_escape_string inside quotes, impossible
+  # uses prepared statements). The username is only printed after a successful
+  # login, so it is not reflected XSS for a single request.
+  - {page: /vulnerabilities/brute/, param: username, type: sqli, vulnerable_levels: [low]}
+  # CSP bypass: the include value is printed without encoding. The CSP still
+  # lets a script run at low (whitelisted script hosts) and medium
+  # ('unsafe-inline' with a fixed nonce). At high the input form is not shown.
+  - {page: /vulnerabilities/csp/, param: include, type: xss, vulnerable_levels: [low, medium]}
+  # File inclusion: not an XSS or SQL injection flaw (PHP's warnings encode < and >).
+  - {page: /vulnerabilities/fi/, param: page, type: xss, vulnerable_levels: []}
+  # Cryptography: the message is passed through htmlentities and never reaches SQL.
+  - {page: /vulnerabilities/cryptography/index.php, param: message, type: xss, vulnerable_levels: []}
+  # Open redirect pages: no SQL query; info.php only accepts numbers.
+  - {page: /vulnerabilities/open_redirect/source/info.php, param: id, type: sqli, vulnerable_levels: []}
+  - {page: /vulnerabilities/open_redirect/source/low.php, param: redirect, type: sqli, vulnerable_levels: []}
+  - {page: /vulnerabilities/open_redirect/source/medium.php, param: redirect, type: sqli, vulnerable_levels: []}
+  - {page: /vulnerabilities/open_redirect/source/high.php, param: redirect, type: sqli, vulnerable_levels: []}
+  - {page: /vulnerabilities/open_redirect/source/impossible.php, param: redirect, type: sqli, vulnerable_levels: []}
+  # DOM XSS page: the value is only used by JavaScript in the browser (DOM XSS,
+  # which this project does not test) and never reaches an SQL query or the
+  # server's HTML response. Added after ZAP raised an alert here.
+  - {page: /vulnerabilities/xss_d/, param: default, type: xss, vulnerable_levels: []}
+  # JavaScript page: phrase and token are only compared with fixed strings,
+  # there is no SQL and neither value is printed. Added after ZAP raised an
+  # SQL injection alert on token.
+  - {page: /vulnerabilities/javascript/, param: token, type: sqli, vulnerable_levels: []}

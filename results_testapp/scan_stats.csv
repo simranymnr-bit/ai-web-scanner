@@ -1,0 +1,4 @@
+pages,targets,requests,candidates,seconds,app,level,run
+10,8,154,66,0.20941370801301673,testapp,low,1
+10,8,154,69,0.1841391660273075,testapp,medium,1
+10,8,154,61,0.17442925000796095,testapp,impossible,1

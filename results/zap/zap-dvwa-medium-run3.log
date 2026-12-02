@@ -1,0 +1,56 @@
+Found Java version 17.0.21
+Available memory: 3916 MB
+Using JVM args: -Xmx979m
+239 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+303 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Job replacer set description = same session and security level as wsscan
+Job replacer set url = .*
+Job replacer set matchType = req_header
+Job replacer set matchString = Cookie
+Job replacer set matchRegex = false
+Job replacer set replacementString = PHPSESSID=9815f21395004a57f25dc49c61d7f954; security=medium
+Job requestor set url = http://dvwa/vulnerabilities/sqli/session-input.php
+Job requestor set method = GET
+Job spider set context = lab
+Job spider set url = http://dvwa/index.php
+Job spider set maxDuration = 5
+Job spider set maxDepth = 3
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = lab
+Job activeScan set maxScanDurationInMins = 20
+Job activeScan set defaultStrength = medium
+Job activeScan set defaultThreshold = off
+Job passiveScan-wait set maxDuration = 5
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap-dvwa-medium-run3
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://dvwa/vulnerabilities/sqli/session-input.php
+Job requestor finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://dvwa/index.php
+Job spider found 113 URLs
+Job spider finished, time taken: 00:00:03
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:01
+Job activeScan started
+Job activeScan set default strength to MEDIUM
+Job activeScan set default threshold to OFF
+Job activeScan set rule 40012 strength to MEDIUM
+Job activeScan set rule 40012 threshold to MEDIUM
+Job activeScan set rule 40018 strength to MEDIUM
+Job activeScan set rule 40018 threshold to MEDIUM
+Job activeScan finished, time taken: 00:02:47
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-dvwa-medium-run3.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Nov 11, 2026 6:11:29 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.

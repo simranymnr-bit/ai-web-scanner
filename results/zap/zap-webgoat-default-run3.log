@@ -1,0 +1,99 @@
+Found Java version 17.0.21
+Available memory: 3916 MB
+Using JVM args: -Xmx979m
+248 [main] INFO  org.parosproxy.paros.Constant - Copying default configuration to /home/zap/.ZAP/config.xml
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/session
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/dirbuster
+304 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/fuzzers
+305 [main] INFO  org.parosproxy.paros.Constant - Creating directory /home/zap/.ZAP/plugin
+Job replacer set description = same session and security level as wsscan
+Job replacer set url = .*
+Job replacer set matchType = req_header
+Job replacer set matchString = Cookie
+Job replacer set matchRegex = false
+Job replacer set replacementString = JSESSIONID=56DFC674CC7F550F6D0C675274A4FA47
+Job requestor set url = http://webgoat:8080/WebGoat/CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=4128%203214%200002%201999&field2=111
+Job requestor set method = GET
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id
+Job requestor set method = GET
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjection/assignment5a
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = account=Smith&operator=or&injection=%271%27+%3D+%271
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjection/assignment5b
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = login_count=1&userid=1
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjection/attack8
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = name=Smith&auth_tan=3SL99A
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjection/attack9
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = name=Smith&auth_tan=3SL99A
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjection/attack10
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = action_string=login
+Job requestor set url = http://webgoat:8080/WebGoat/SqlInjectionAdvanced/attack6a
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = userid_6a=Smith
+Job requestor set url = http://webgoat:8080/WebGoat/SqlOnlyInputValidation/attack
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = userid_sql_only_input_validation=Smith
+Job requestor set url = http://webgoat:8080/WebGoat/SqlOnlyInputValidationOnKeywords/attack
+Job requestor set method = POST
+Job requestor set headers = [Content-Type: application/x-www-form-urlencoded]
+Job requestor set data = userid_sql_only_input_validation_on_keywords=Smith
+Job spider set context = lab
+Job spider set url = http://webgoat:8080/WebGoat/start.mvc
+Job spider set maxDuration = 5
+Job spider set maxDepth = 1
+Job passiveScan-wait set maxDuration = 5
+Job activeScan set context = lab
+Job activeScan set maxScanDurationInMins = 20
+Job activeScan set defaultStrength = medium
+Job activeScan set defaultThreshold = off
+Job passiveScan-wait set maxDuration = 5
+Job report set template = traditional-json
+Job report set reportDir = /zap/wrk
+Job report set reportFile = zap-webgoat-default-run3
+Job replacer started
+Job replacer finished, time taken: 00:00:00
+Job requestor started
+Job requestor requesting URL http://webgoat:8080/WebGoat/CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=4128%203214%200002%201999&field2=111
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjection/assignment5a
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjection/assignment5b
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjection/attack8
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjection/attack9
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjection/attack10
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlInjectionAdvanced/attack6a
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlOnlyInputValidation/attack
+Job requestor requesting URL http://webgoat:8080/WebGoat/SqlOnlyInputValidationOnKeywords/attack
+Job requestor finished, time taken: 00:00:00
+Job spider started
+Job spider requesting URL http://webgoat:8080/WebGoat/start.mvc
+Job spider found 46 URLs
+Job spider finished, time taken: 00:00:00
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:02
+Job activeScan started
+Job activeScan set default strength to MEDIUM
+Job activeScan set default threshold to OFF
+Job activeScan set rule 40012 strength to MEDIUM
+Job activeScan set rule 40012 threshold to MEDIUM
+Job activeScan set rule 40018 strength to MEDIUM
+Job activeScan set rule 40018 threshold to MEDIUM
+Job activeScan finished, time taken: 00:00:01
+Job passiveScan-wait started
+Job passiveScan-wait finished, time taken: 00:00:00
+Job report started
+Job report generated report /zap/wrk/zap-webgoat-default-run3.json
+Job report finished, time taken: 00:00:00
+Automation plan succeeded!
+Nov 11, 2026 6:33:01 PM java.util.prefs.FileSystemPreferences$1 run
+INFO: Created user preferences directory.

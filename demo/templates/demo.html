@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>wsscan demo</title>
+{% macro n(x) %}{{ '%.2f'|format(x) if x is not none else '–' }}{% endmacro %}
+<style>
+  :root {
+    --ink: #1d2330; --muted: #5b6475; --line: #e3e6ec; --soft: #f5f6f8; --card: #ffffff;
+    --accent: #2f5fb3; --accent-soft: #e8eefa;
+    --bad: #a4161a; --bad-soft: #fde2e1; --good: #1e6b34; --good-soft: #e4f2e7;
+    --warn: #8a5300; --warn-soft: #fff1d6;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+  body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--soft); }
+  a { color: var(--accent); }
+
+  /* Top bar with one pill per step */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
+           display: flex; align-items: center; gap: 16px; padding: 10px 24px; backdrop-filter: blur(6px); }
+  header .brand { font-weight: 700; white-space: nowrap; }
+  header nav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  header nav a { text-decoration: none; color: var(--muted); font-size: 14px; padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+  header nav a.active { background: var(--accent); color: #fff; }
+  header .hint { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  section { min-height: calc(100vh - 56px); padding: 56px 24px; border-bottom: 1px solid var(--line); }
+  section:nth-of-type(even) { background: #fff; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .step { font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  h1 { font-size: 52px; line-height: 1.1; margin: 8px 0 16px; letter-spacing: -.02em; }
+  h2 { font-size: 38px; line-height: 1.15; margin: 6px 0 10px; letter-spacing: -.01em; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+  .lead { font-size: 22px; color: var(--muted); max-width: 820px; margin: 0 0 28px; }
+  .muted { color: var(--muted); }
+
+  .grid { display: grid; gap: 16px; }
+  .g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+  section:nth-of-type(even) .card { background: var(--soft); }
+  .stat .big { font-size: 44px; font-weight: 750; line-height: 1; letter-spacing: -.02em; }
+  .stat .big small { font-size: 22px; color: var(--muted); font-weight: 600; }
+  .stat p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+  .card p { margin: 0; }
+  .num { font-size: 13px; font-weight: 700; color: var(--accent); }
+
+  button, .btn { font: inherit; font-size: 16px; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--ink);
+                 padding: 10px 16px; border-radius: 10px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, .btn:hover { border-color: var(--accent); }
+  button.primary, .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .6; cursor: wait; }
+  input[type=text] { font: 16px var(--mono); width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  label.small { display: block; font-size: 14px; color: var(--muted); margin: 14px 0 6px; font-weight: 600; }
+
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+  .seg button { border: 0; border-radius: 0; border-right: 1px solid var(--line); }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: var(--accent); color: #fff; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; }
+  .presets button.on { border-color: var(--accent); background: var(--accent-soft); }
+
+  .badge { display: inline-block; font-weight: 700; font-size: 14px; padding: 4px 12px; border-radius: 999px; }
+  .bad { background: var(--bad-soft); color: var(--bad); }
+  .good { background: var(--good-soft); color: var(--good); }
+  .neutral { background: var(--soft); color: var(--muted); border: 1px solid var(--line); }
+  .warn { background: var(--warn-soft); color: var(--warn); }
+  .high { background: var(--bad-soft); color: var(--bad); } .medium { background: var(--warn-soft); color: var(--warn); } .low { background: var(--good-soft); color: var(--good); }
+
+  pre { font: 14px/1.5 var(--mono); background: #12161f; color: #e6e9ef; padding: 14px 16px; border-radius: 10px; margin: 0;
+        white-space: pre-wrap; word-break: break-word; max-height: 320px; overflow: auto; }
+  .browser { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .browser .bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--soft); border-bottom: 1px solid var(--line);
+                  font: 13px var(--mono); color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .browser .dots { display: flex; gap: 5px; flex: none; }
+  .browser .dots i { width: 10px; height: 10px; border-radius: 50%; background: #d5d9e0; display: block; }
+  .browser iframe { width: 100%; height: 300px; border: 0; display: block; background: #fff; }
+  .verdict { margin: 14px 0; display: flex; gap: 10px; align-items: flex-start; }
+  .verdict .badge { flex: none; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 16px; background: #fff; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-size: 14px; color: var(--muted); font-weight: 700; }
+  td.n { font-variant-numeric: tabular-nums; }
+  tr.best td { background: var(--accent-soft); font-weight: 700; }
+  tr:last-child td { border-bottom: 0; }
+  code { font: 14px var(--mono); overflow-wrap: anywhere; }
+
+  .figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .figure img { width: 100%; display: block; }
+  .report-frame { width: 100%; height: 72vh; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .note { border-left: 4px solid var(--warn); background: var(--warn-soft); color: var(--warn); padding: 12px 16px; border-radius: 0 10px 10px 0; font-size: 16px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .spinner { width: 18px; height: 18px; border: 3px solid var(--accent-soft); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; display: none; }
+  .busy .spinner { display: inline-block; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 15px; margin: 10px 0; }
+
+  @media (max-width: 900px) {
+    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+    h1 { font-size: 36px; } h2 { font-size: 28px; }
+    header .hint { display: none; }
+    section { padding: 40px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="brand">wsscan</span>
+  <nav id="nav"></nav>
+  <span class="hint">← → to move between steps</span>
+</header>
+
+<!-- 1. The problem -->
+<section id="intro" data-title="Problem">
+  <div class="wrap">
+    <div class="step">MSc project · Simran · B01847721</div>
+    <h1>AI-powered web security scanner</h1>
+    <p class="lead">Scanners find real security holes, but they also raise many false alarms, so developers lose time or start ignoring them.
+      wsscan finds <b>reflected XSS</b>, <b>SQL injection</b> and <b>weak security headers</b>, then uses <b>machine learning</b> to put the real problems first.</p>
+    {% set h = lab.headline %}
+    <div class="grid g4">
+      <div class="card stat"><div class="big">{{ h.findings or '–' }}</div><p>findings checked against an answer key</p></div>
+      <div class="card stat"><div class="big">{{ h.false_share or '–' }}<small>%</small></div><p>of raw findings were false alarms</p></div>
+      <div class="card stat"><div class="big">{{ n(h.our_f1) }} <small>vs {{ n(h.zap_f1) }}</small></div><p>F1-score: wsscan (Random Forest) vs OWASP ZAP</p></div>
+      <div class="card stat"><div class="big">{{ h.speedup or '–' }}<small>×</small></div><p>faster than ZAP on the same pages</p></div>
+    </div>
+    <p class="muted" style="margin-top:24px">Tested on {{ lab.apps|join(', ') }}: all running on this laptop only.</p>
+  </div>
+</section>
+
+<!-- 2. How it works -->
+<section id="how" data-title="How it works">
+  <div class="wrap">
+    <div class="step">Step 2</div>
+    <h2>How it works</h2>
+    <p class="lead">One command runs the whole pipeline, from scanning to a ranked report.</p>
+    <div class="grid g2" style="align-items:start">
+      <div class="figure"><img src="/figures/figure_4_1_architecture.png" alt="Architecture: lab, safety guard, crawler, checks, findings, labelling, features, models, evaluation, report, ZAP comparison"></div>
+      <div class="grid" style="gap:10px">
+        <div class="card"><div class="num">1 · SAFETY GUARD</div><p>Only local or private addresses can be scanned. There is no switch to turn this off.</p></div>
+        <div class="card"><div class="num">2 · CRAWLER</div><p>Finds pages, links and forms, and skips logout, delete, upload and password pages.</p></div>
+        <div class="card"><div class="num">3 · CHECKS</div><p>Sends harmless test inputs for XSS and SQL injection, and checks headers and cookies.</p></div>
+        <div class="card"><div class="num">4 · LABELLING</div><p>Each finding is marked real or false using an answer key written from the apps' source code.</p></div>
+        <div class="card"><div class="num">5 · MACHINE LEARNING</div><p>Logistic Regression and Random Forest learn which findings are real.</p></div>
+        <div class="card"><div class="num">6 · REPORT</div><p>Risk = severity × probability. Highest risk first, with advice on how to fix.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Live attacks -->
+<section id="attacks" data-title="Live attacks">
+  <div class="wrap">
+    <div class="step">Step 3 · live</div>
+    <h2>See the vulnerabilities happen</h2>
+    <p class="lead">A small practice app with three security levels. Pick an attack, pick a level, and send it.</p>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="seg" id="groupSeg">
+          <button data-group="sqli" class="on">SQL injection</button>
+          <button data-group="xss">Reflected XSS</button>
+        </div>
+        <label class="small">Attack</label>
+        <div class="presets" id="presets"></div>
+        <label class="small">Security level</label>
+        <div class="seg" id="levelSeg">
+          <button data-level="low" class="on">Low</button>
+          <button data-level="medium">Medium</button>
+          <button data-level="impossible">Impossible</button>
+        </div>
+        <p class="muted" id="levelNote" style="font-size:15px;margin:8px 0 0"></p>
+        <label class="small" for="attackValue">Input sent to <code id="attackTarget"></code></label>
+        <div class="row" style="flex-wrap:nowrap">
+          <input type="text" id="attackValue" spellcheck="false" autocomplete="off">
+          <button class="primary" id="sendAttack">Send</button>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3 id="presetTitle"></h3>
+          <p id="presetSay" class="muted"></p>
+        </div>
+      </div>
+      <div>
+        <div class="browser">
+          <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="attackUrl">—</span></div>
+          <iframe id="attackFrame" title="Test app response"></iframe>
+        </div>
+        <div class="verdict"><span class="badge neutral" id="verdictBadge">—</span><span id="verdictText" class="muted">Press Send to run the attack.</span></div>
+        <label class="small" style="margin-top:0">What the server sent back</label>
+        <pre id="attackRaw">—</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Safety guard -->
+<section id="safety" data-title="Safety guard">
+  <div class="wrap">
+    <div class="step">Step 4 · live</div>
+    <h2>It cannot attack real websites</h2>
+    <p class="lead">Before any request, the scanner looks up the target's address. Anything public is refused. This is the project's ethics safeguard.</p>
+    <div class="card" style="max-width:860px">
+      <div class="presets" id="safetyPresets">
+        <button data-url="http://127.0.0.1:5055/">127.0.0.1 (this laptop)</button>
+        <button data-url="http://192.168.1.20/">192.168.1.20 (private network)</button>
+        <button data-url="https://example.com/">example.com</button>
+        <button data-url="https://www.google.com/">google.com</button>
+      </div>
+      <label class="small" for="safetyUrl">Target URL</label>
+      <div class="row" style="flex-wrap:nowrap">
+        <input type="text" id="safetyUrl" value="https://example.com/" spellcheck="false">
+        <button class="primary" id="safetyCheck">Check</button>
+      </div>
+      <div class="verdict" style="margin-bottom:0"><span class="badge neutral" id="safetyBadge">—</span><span id="safetyText" class="muted">Only the address is looked up. Nothing is sent to the site.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Live scan -->
+<section id="scan" data-title="Run the scanner">
+  <div class="wrap">
+    <div class="step">Step 5 · live</div>
+    <h2>Run the scanner</h2>
+    <p class="lead">Scans the practice app at all three levels, labels the findings, trains both models and scores every finding. It takes about 5 seconds.</p>
+    <div class="row" id="scanRow">
+      <button class="primary" id="runScan">Run the full pipeline</button><span class="spinner"></span>
+      <span class="muted" id="scanStatus"></span>
+    </div>
+    <div id="scanOut" class="hidden" style="margin-top:24px">
+      <div class="grid g2" style="align-items:start">
+        <div>
+          <h3>Which method finds the real problems?</h3>
+          <table id="scanMetrics"></table>
+          <p class="note" style="margin-top:14px">This is the small practice app, so the numbers are very high. The real results are in step 6.</p>
+        </div>
+        <div>
+          <h3>Highest-risk findings</h3>
+          <table id="scanFindings"></table>
+        </div>
+      </div>
+      <details><summary>Show the scanner's log</summary><pre id="scanLog"></pre></details>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Real results -->
+<section id="results" data-title="Results">
+  <div class="wrap">
+    <div class="step">Step 6</div>
+    <h2>Results on the real lab</h2>
+    <p class="lead">{{ lab.apps|join(', ') }}. The honest test trains on two applications and tests on the third, which the model has never seen.</p>
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <h3>Five methods compared</h3>
+        <table>
+          <tr><th>Method</th><th>Precision</th><th>Recall</th><th>F1 · new app</th><th>F1 · 5-fold</th></tr>
+          {% for m in lab.methods %}
+          <tr class="{{ 'best' if m.key == 'random_forest' }}"><td>{{ m.method }}</td><td class="n">{{ n(m.precision) }}</td><td class="n">{{ n(m.recall) }}</td><td class="n">{{ n(m.f1) }}</td><td class="n">{{ n(m.f1_stratified) }}</td></tr>
+          {% endfor %}
+        </table>
+        <p class="muted" style="font-size:15px;margin-top:10px"><b>Precision</b>: how many reported findings are real. <b>Recall</b>: how many real problems were found. <b>F1</b>: the balance of both. 5-fold is more optimistic because pages can appear in both training and testing.</p>
+      </div>
+      <div>
+        <h3>Against OWASP ZAP, the industry tool</h3>
+        <table>
+          <tr><th>Tool</th><th>Precision</th><th>Recall</th><th>F1</th><th>Time</th></tr>
+          {% for z in lab.zap %}
+          <tr class="{{ 'best' if 'Random Forest' in z.tool }}"><td>{{ z.tool }}</td><td class="n">{{ n(z.precision) }}</td><td class="n">{{ n(z.recall) }}</td><td class="n">{{ n(z.f1) }}</td><td class="n">{{ '%d'|format(z.seconds) if z.seconds is not none else '–' }} s</td></tr>
+          {% endfor %}
+        </table>
+        <p class="muted" style="font-size:15px;margin-top:10px">Same pages, same login, same answer key for both tools.</p>
+      </div>
+    </div>
+    <div class="figure" style="margin-top:24px;max-width:900px"><img src="/figures/figure_6_1_f1_by_method.png" alt="F1-score of each method in both validations"></div>
+  </div>
+</section>
+
+<!-- 7. Report page -->
+<section id="report" data-title="Report">
+  <div class="wrap">
+    <div class="step">Step 7</div>
+    <h2>What a developer sees</h2>
+    <p class="lead">Every finding from the lab, highest risk first, with plain-English advice. Use the Application filter to switch apps.</p>
+    {% if has_report %}
+      <p><a class="btn" href="/report/" target="_blank">Open in a new tab ↗</a></p>
+      <iframe class="report-frame" src="/report/" title="wsscan report" loading="lazy"></iframe>
+    {% else %}
+      <p class="note">No results/scored_findings.csv yet. Run the lab pipeline first.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 8. Tests -->
+<section id="tests" data-title="Tests">
+  <div class="wrap">
+    <div class="step">Step 8 · live</div>
+    <h2>Automated tests</h2>
+    <p class="lead">16 tests check the safety guard, the crawler, every check, the labelling and the models.</p>
+    <div class="row" id="testRow">
+      <button class="primary" id="runTests">Run the tests</button><span class="spinner"></span>
+      <span class="badge neutral hidden" id="testBadge"></span>
+    </div>
+    <pre id="testLog" class="hidden" style="margin-top:16px"></pre>
+  </div>
+</section>
+
+<!-- 9. Limitations -->
+<section id="limits" data-title="Limits & Q&A">
+  <div class="wrap">
+    <div class="step">Step 9</div>
+    <h2>Limitations and future work</h2>
+    <div class="grid g3" style="margin-bottom:32px">
+      <div class="card"><h3>Two attack types</h3><p class="muted">Only reflected XSS and error-based SQL injection. No stored or DOM XSS and no blind SQL injection yet.</p></div>
+      <div class="card"><h3>Small dataset</h3><p class="muted">516 findings from three practice applications. Real sites would need more and varied data.</p></div>
+      <div class="card"><h3>JavaScript apps</h3><p class="muted">The crawler reads HTML, so apps built in JavaScript need their pages listed by hand.</p></div>
+    </div>
+    <h2 style="font-size:30px">Thank you. Questions?</h2>
+  </div>
+</section>
+
+<script>
+// ---------- Step navigation ----------
+const sections = [...document.querySelectorAll('section')];
+const nav = document.getElementById('nav');
+sections.forEach((s, i) => {
+  const a = document.createElement('a');
+  a.href = '#' + s.id;
+  a.textContent = (i + 1) + ' ' + s.dataset.title;
+  nav.appendChild(a);
+});
+const links = [...nav.children];
+function currentIndex() {
+  const y = window.scrollY + 80;
+  let idx = 0;
+  sections.forEach((s, i) => { if (s.offsetTop <= y) idx = i; });
+  return idx;
+}
+function markActive() {
+  const i = currentIndex();
+  links.forEach((a, j) => a.classList.toggle('active', i === j));
+  const a = links[i];  // keep the active pill visible in the bar without moving the page
+  if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = a.offsetLeft - 8;
+}
+window.addEventListener('scroll', markActive, { passive: true });
+markActive();
+document.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+  const next = ['ArrowRight', 'PageDown'].includes(e.key), prev = ['ArrowLeft', 'PageUp'].includes(e.key);
+  if (!next && !prev) return;
+  e.preventDefault();
+  const i = Math.max(0, Math.min(sections.length - 1, currentIndex() + (next ? 1 : -1)));
+  sections[i].scrollIntoView({ behavior: 'instant' });
+});
+
+function setSeg(seg, attr, value) {
+  seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset[attr] === value));
+}
+function setBadge(el, kind, text) { el.className = 'badge ' + kind; el.textContent = text; }
+
+// ---------- Live attacks ----------
+const PRESETS = {
+  sqli: [
+    { label: 'Normal request', value: '1', say: 'A normal lookup: the page shows one item. This is the baseline the scanner compares against.' },
+    { label: 'Add one quote', value: "1'", say: 'One quote breaks the SQL query. At Low the database error appears on the page. The scanner looks for exactly this, and it only ever sends characters like this one.' },
+    { label: 'Get every row', value: "1' OR '1'='1", say: "The input rewrites the query so its condition is always true, and every row comes back at Low. Medium doubles the quotes, so the rows stay hidden, but the database error shows the query still breaks." },
+    { label: 'No quotes needed', value: '1 OR 1=1', say: "At Medium the value is not inside quotes, so doubling quotes does not help: every row comes back. Impossible uses a prepared statement and only accepts numbers." },
+  ],
+  xss: [
+    { label: 'Normal search', value: 'hello', say: 'Whatever you type is shown back on the page: "Results for hello".' },
+    { label: 'Script tag', value: "<script>alert('XSS')<\/script>", say: 'At Low the browser runs the script, and a pop-up appears. Medium removes "<script", and Impossible encodes it so it is shown as text.' },
+    { label: 'Filter bypass', value: "<img src=x onerror=alert('XSS')>", say: 'There is no <script> tag, so the Medium filter misses it and the pop-up appears again. Filters are not enough; Impossible encodes the output and stays safe.' },
+  ],
+};
+const TARGETS = { sqli: { path: 'item', param: 'id' }, xss: { path: 'search', param: 'q' } };
+const LEVEL_NOTES = {
+  low: 'Low: no protection at all.',
+  medium: 'Medium: weak filters. It removes "<script" and doubles quotes.',
+  impossible: 'Impossible: the right fix. Output is HTML-encoded and the database uses a prepared statement.',
+};
+let group = 'sqli', level = 'low', presetIndex = 0;
+const valueInput = document.getElementById('attackValue');
+
+function renderPresets() {
+  const box = document.getElementById('presets');
+  box.replaceChildren(...PRESETS[group].map((p, i) => {
+    const b = document.createElement('button');
+    b.textContent = p.label;
+    b.onclick = () => { presetIndex = i; selectPreset(); sendAttack(); };
+    return b;
+  }));
+  selectPreset();
+}
+
+function selectPreset() {
+  [...document.getElementById('presets').children].forEach((b, i) => b.classList.toggle('on', i === presetIndex));
+  const p = PRESETS[group][presetIndex];
+  valueInput.value = p.value;
+  document.getElementById('presetTitle').textContent = p.label;
+  document.getElementById('presetSay').textContent = p.say;
+  const t = TARGETS[group];
+  document.getElementById('attackTarget').textContent = '/' + t.path + '?' + t.param + '=';
+  document.getElementById('levelNote').textContent = LEVEL_NOTES[level];
+}
+
+function verdict(value, html) {
+  if (group === 'sqli') {
+    if (/OperationalError/.test(html)) return ['bad', 'Database error shown on the page: the input broke the SQL query.'];
+    if (/apple, pear, plum/.test(html) && value.trim() !== '') return ['bad', 'Every row came back: the input changed the query.'];
+    if (/Invalid id/.test(html)) return ['good', 'Input rejected: only whole numbers are accepted.'];
+    return ['neutral', 'Normal result: no error and no extra rows.'];
+  }
+  if (!/[<>"']/.test(value)) return ['neutral', 'Plain text came back. Nothing dangerous yet.'];
+  if (html.includes(value)) return ['bad', 'Your input came back unchanged, so the browser runs it as code.'];
+  if (html.includes('&lt;')) return ['good', 'Your input came back encoded (&lt; instead of <), so it is shown as text.'];
+  return ['warn', 'A filter changed your input. Filters can often be bypassed: try the next attack.'];
+}
+
+async function sendAttack() {
+  const t = TARGETS[group];
+  const value = valueInput.value;
+  const url = `/lab/${level}/${t.path}?${t.param}=${encodeURIComponent(value)}`;
+  document.getElementById('attackUrl').textContent = `127.0.0.1:5055/${t.path}?${t.param}=${value}   (security=${level})`;
+  const html = await (await fetch(url)).text();
+  document.getElementById('attackFrame').srcdoc = html;
+  const body = (html.match(/<\/h1>([\s\S]*?)<p><a href='\/'>Home/) || [, html])[1];
+  document.getElementById('attackRaw').textContent = body;
+  const [kind, text] = verdict(value, html);
+  setBadge(document.getElementById('verdictBadge'), kind, { bad: 'Vulnerable', good: 'Safe', warn: 'Filtered', neutral: 'Normal' }[kind]);
+  document.getElementById('verdictText').textContent = text;
+}
+
+document.querySelectorAll('#groupSeg button').forEach(b => b.onclick = () => {
+  group = b.dataset.group; presetIndex = 0; setSeg(document.getElementById('groupSeg'), 'group', group); renderPresets(); sendAttack();
+});
+document.querySelectorAll('#levelSeg button').forEach(b => b.onclick = () => {
+  level = b.dataset.level; setSeg(document.getElementById('levelSeg'), 'level', level);
+  document.getElementById('levelNote').textContent = LEVEL_NOTES[level]; sendAttack();
+});
+document.getElementById('sendAttack').onclick = sendAttack;
+valueInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendAttack(); });
+renderPresets();
+sendAttack();
+
+// ---------- Safety guard ----------
+const safetyUrl = document.getElementById('safetyUrl');
+async function checkSafety() {
+  const r = await (await fetch('/api/safety?url=' + encodeURIComponent(safetyUrl.value))).json();
+  setBadge(document.getElementById('safetyBadge'), r.allowed ? 'good' : 'bad', r.allowed ? 'Allowed' : 'Refused');
+  document.getElementById('safetyText').textContent = r.message;
+}
+document.querySelectorAll('#safetyPresets button').forEach(b => b.onclick = () => { safetyUrl.value = b.dataset.url; checkSafety(); });
+document.getElementById('safetyCheck').onclick = checkSafety;
+safetyUrl.addEventListener('keydown', e => { if (e.key === 'Enter') checkSafety(); });
+
+// ---------- Live scan and tests ----------
+const fmt = x => x === null || x === undefined ? '–' : Number(x).toFixed(2);
+function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+
+async function runJob(button, row, url) {
+  button.disabled = true; row.classList.add('busy');
+  try { return await (await fetch(url, { method: 'POST' })).json(); }
+  finally { button.disabled = false; row.classList.remove('busy'); }
+}
+
+document.getElementById('runScan').onclick = async () => {
+  const status = document.getElementById('scanStatus');
+  status.textContent = 'Crawling, probing, labelling and training…';
+  const t0 = performance.now();
+  const r = await runJob(document.getElementById('runScan'), document.getElementById('scanRow'), '/api/scan');
+  const secs = ((performance.now() - t0) / 1000).toFixed(1);
+  document.getElementById('scanLog').textContent = r.log;
+  document.getElementById('scanOut').classList.remove('hidden');
+  if (!r.ok) { status.textContent = 'The scan failed. Open the log below.'; document.querySelector('#scanOut details').open = true; return; }
+  const total = r.metrics.length ? r.metrics[0].n : 0, real = r.metrics.length ? r.metrics[0].n_real : 0;
+  status.textContent = `Done in ${secs} s: ${total} findings, ${real} real and ${total - real} false alarms.`;
+  document.getElementById('scanMetrics').innerHTML =
+    '<tr><th>Method</th><th>Precision</th><th>Recall</th><th>F1</th></tr>' +
+    r.metrics.map(m => `<tr class="${m.key === 'random_forest' ? 'best' : ''}"><td>${esc(m.method)}</td><td class="n">${fmt(m.precision)}</td><td class="n">${fmt(m.recall)}</td><td class="n">${fmt(m.f1)}</td></tr>`).join('');
+  document.getElementById('scanFindings').innerHTML =
+    '<tr><th>Risk</th><th>Prob.</th><th>Type</th><th>Level</th><th>Page · parameter</th></tr>' +
+    r.findings.map(f => `<tr><td><span class="badge ${esc(f.risk)}">${esc(f.risk)}</span></td><td class="n">${fmt(f.probability)}</td><td>${esc(f.type)}</td><td>${esc(f.level)}</td><td><code>${esc(f.page)}</code> · <code>${esc(f.param)}</code></td></tr>`).join('');
+};
+
+document.getElementById('runTests').onclick = async () => {
+  const badge = document.getElementById('testBadge'), out = document.getElementById('testLog');
+  badge.classList.add('hidden');
+  const r = await runJob(document.getElementById('runTests'), document.getElementById('testRow'), '/api/tests');
+  const summary = (r.log.trim().split('\n').pop() || '').replace(/=/g, '').trim();
+  setBadge(badge, r.ok ? 'good' : 'bad', summary || (r.ok ? 'passed' : 'failed'));
+  out.textContent = r.log; out.classList.remove('hidden');
+};
+</script>
+</body>
+</html>

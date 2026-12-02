@@ -1,0 +1,57 @@
+# Answer key for WebGoat (image webgoat/webgoat, digest sha256:95c23e70502d...).
+# Entries come from the lesson classes inside webgoat.jar, read with javap.
+# WebGoat has no security levels, so the level is "default". Same labelling
+# rule as answer_keys/dvwa.yaml.
+app: webgoat
+levels: [default]
+entries:
+  # XSS in WebGoat: the server answers in JSON, and the lesson page inserts
+  # the "output" and "feedback" fields, and the body of error responses, into
+  # the page with jQuery .html() (goatApp/view/LessonContentView.js). So a
+  # parameter is real XSS when an opening tag sent to it comes back unencoded
+  # in one of those. Checked by hand by sending <i>wgchk</i> to every parameter.
+  # Reflected XSS lesson: field1 (credit card number) is echoed in the output.
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: field1, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: field2, type: xss, vulnerable_levels: []}
+  # The quantities are echoed in the type-conversion error, which the page
+  # shows with .html() through onErrorResponse.
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: QTY1, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: QTY2, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: QTY3, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/CrossSiteScripting/attack5a, param: QTY4, type: xss, vulnerable_levels: [default]}
+  # SQL lessons that print the executed query (or the SQL error) in the output.
+  - {page: /WebGoat/SqlInjection/assignment5a, param: account,   type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5a, param: operator,  type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5a, param: injection, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5b, param: userid,      type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5b, param: login_count, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/attack10, param: action_string, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjectionAdvanced/attack6a, param: userid_6a, type: xss, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlOnlyInputValidation/attack, param: userid_sql_only_input_validation, type: xss, vulnerable_levels: [default]}
+  # Not echoed: attack8, attack9 and the keyword filter lesson (no entry, so false).
+  # The servers endpoint echoes the column in a 500 error, but its page script
+  # (assignment13.js) only handles successful responses, so it is not XSS.
+  - {page: /WebGoat/SqlInjectionMitigations/servers, param: column, type: xss, vulnerable_levels: []}
+  # The language switch on start.mvc is not part of any lesson: checked by hand,
+  # it never echoes the value unencoded and it does not reach SQL.
+  - {page: /WebGoat/start.mvc, param: lang, type: xss, vulnerable_levels: []}
+  # SQL injection lessons that build the query by joining strings.
+  - {page: /WebGoat/SqlInjection/assignment5a, param: account,   type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5a, param: operator,  type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5a, param: injection, type: sqli, vulnerable_levels: [default]}
+  # 5b: userid is joined into the query; login_count is parsed as a number
+  # and bound with setInt, so it is safe.
+  - {page: /WebGoat/SqlInjection/assignment5b, param: userid,      type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/assignment5b, param: login_count, type: sqli, vulnerable_levels: []}
+  - {page: /WebGoat/SqlInjection/attack8, param: name,     type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/attack8, param: auth_tan, type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/attack9, param: name,     type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/attack9, param: auth_tan, type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjection/attack10, param: action_string, type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlInjectionAdvanced/attack6a, param: userid_6a, type: sqli, vulnerable_levels: [default]}
+  # Mitigation lessons that only filter spaces or the words SELECT and FROM:
+  # still injectable.
+  - {page: /WebGoat/SqlOnlyInputValidation/attack, param: userid_sql_only_input_validation, type: sqli, vulnerable_levels: [default]}
+  - {page: /WebGoat/SqlOnlyInputValidationOnKeywords/attack, param: userid_sql_only_input_validation_on_keywords, type: sqli, vulnerable_levels: [default]}
+  # ORDER BY injection: the column name is joined into the query.
+  - {page: /WebGoat/SqlInjectionMitigations/servers, param: column, type: sqli, vulnerable_levels: [default]}

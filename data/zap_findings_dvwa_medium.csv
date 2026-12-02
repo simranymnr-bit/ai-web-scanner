@@ -1,0 +1,33 @@
+app,level,check,probe,page,param,url,method,zap_alert,zap_seconds,label,label_source
+dvwa,medium,xss,xss:zap,/vulnerabilities/xss_r/,name,http://dvwa/vulnerabilities/xss_r/?name=%3C%2Fpre%3E%3CscrIpt%3Ealert%281%29%3B%3C%2FscRipt%3E%3Cpre%3E,GET,Cross Site Scripting (Reflected),171.0,1,key
+dvwa,medium,xss,xss:zap,/vulnerabilities/csp/,include,http://dvwa/vulnerabilities/csp/,POST,Cross Site Scripting (Reflected),171.0,1,key
+dvwa,medium,xss,xss:zap,/vulnerabilities/sqli/session-input.php,id,http://dvwa/vulnerabilities/sqli/session-input.php,POST,Cross Site Scripting (Reflected),171.0,1,key
+dvwa,medium,xss,xss:zap,/vulnerabilities/xss_s/,txtName,http://dvwa/vulnerabilities/xss_s/,POST,Cross Site Scripting (Reflected),171.0,1,key
+dvwa,medium,sqli,sqli:zap,/vulnerabilities/sqli_blind/,id,http://dvwa/vulnerabilities/sqli_blind/,POST,SQL Injection,171.0,1,key
+dvwa,medium,sqli,sqli:zap,/vulnerabilities/sqli/,id,http://dvwa/vulnerabilities/sqli/,POST,SQL Injection - MySQL,171.0,1,key
+dvwa,medium,header,header:content-security-policy,,content-security-policy,http://dvwa,GET,Content Security Policy (CSP) Header Not Set,171.0,1,direct
+dvwa,medium,header,header:content-security-policy,/index.php,content-security-policy,http://dvwa/index.php,GET,Content Security Policy (CSP) Header Not Set,171.0,1,direct
+dvwa,medium,header,header:content-security-policy,/sitemap.xml,content-security-policy,http://dvwa/sitemap.xml,GET,Content Security Policy (CSP) Header Not Set,171.0,1,direct
+dvwa,medium,header,header:content-security-policy,/vulnerabilities/,content-security-policy,http://dvwa/vulnerabilities/,GET,Content Security Policy (CSP) Header Not Set,171.0,1,direct
+dvwa,medium,header,header:content-security-policy,/vulnerabilities/sqli/session-input.php,content-security-policy,http://dvwa/vulnerabilities/sqli/session-input.php,GET,Content Security Policy (CSP) Header Not Set,171.0,1,direct
+dvwa,medium,header,header:x-frame-options,,x-frame-options,http://dvwa,GET,Missing Anti-clickjacking Header,171.0,1,direct
+dvwa,medium,header,header:x-frame-options,/index.php,x-frame-options,http://dvwa/index.php,GET,Missing Anti-clickjacking Header,171.0,1,direct
+dvwa,medium,header,header:x-frame-options,/vulnerabilities/brute/,x-frame-options,http://dvwa/vulnerabilities/brute/,GET,Missing Anti-clickjacking Header,171.0,1,direct
+dvwa,medium,header,header:x-frame-options,/vulnerabilities/sqli/session-input.php,x-frame-options,http://dvwa/vulnerabilities/sqli/session-input.php,GET,Missing Anti-clickjacking Header,171.0,1,direct
+dvwa,medium,cookie,cookie:httponly,/vulnerabilities/weak_id/,dvwaSession,http://dvwa/vulnerabilities/weak_id/,POST,Cookie No HttpOnly Flag,171.0,1,direct
+dvwa,medium,cookie,cookie:samesite,/vulnerabilities/weak_id/,dvwaSession,http://dvwa/vulnerabilities/weak_id/,POST,Cookie without SameSite Attribute,171.0,1,direct
+dvwa,medium,header,header:version-disclosure,,version-disclosure,http://dvwa,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/index.php,version-disclosure,http://dvwa/index.php,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities/brute/,version-disclosure,http://dvwa/vulnerabilities/brute/,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities/sqli/,version-disclosure,http://dvwa/vulnerabilities/sqli/,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities/sqli/session-input.php,version-disclosure,http://dvwa/vulnerabilities/sqli/session-input.php,GET,"Server Leaks Information via ""X-Powered-By"" HTTP Response Header Field(s)",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/robots.txt,version-disclosure,http://dvwa/robots.txt,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/sitemap.xml,version-disclosure,http://dvwa/sitemap.xml,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities,version-disclosure,http://dvwa/vulnerabilities,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities/sqli,version-disclosure,http://dvwa/vulnerabilities/sqli,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",171.0,1,direct
+dvwa,medium,header,header:version-disclosure,/vulnerabilities/sqli/session-input.php,version-disclosure,http://dvwa/vulnerabilities/sqli/session-input.php,GET,"Server Leaks Version Information via ""Server"" HTTP Response Header Field",171.0,1,direct
+dvwa,medium,header,header:x-content-type-options,,x-content-type-options,http://dvwa,GET,X-Content-Type-Options Header Missing,171.0,1,direct
+dvwa,medium,header,header:x-content-type-options,/index.php,x-content-type-options,http://dvwa/index.php,GET,X-Content-Type-Options Header Missing,171.0,1,direct
+dvwa,medium,header,header:x-content-type-options,/robots.txt,x-content-type-options,http://dvwa/robots.txt,GET,X-Content-Type-Options Header Missing,171.0,1,direct
+dvwa,medium,header,header:x-content-type-options,/vulnerabilities/brute/,x-content-type-options,http://dvwa/vulnerabilities/brute/,GET,X-Content-Type-Options Header Missing,171.0,1,direct
+dvwa,medium,header,header:x-content-type-options,/vulnerabilities/sqli/session-input.php,x-content-type-options,http://dvwa/vulnerabilities/sqli/session-input.php,GET,X-Content-Type-Options Header Missing,171.0,1,direct

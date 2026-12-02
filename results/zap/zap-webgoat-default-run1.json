@@ -1,0 +1,675 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "Wed, 11 Nov 2026 18:32:34",
+	"created": "2026-11-11T18:32:34.449914343Z",
+	"insights":[
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "41"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.code.3xx",
+			"description": "Percentage of responses with status code 3xx",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "40"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.code.5xx",
+			"description": "Percentage of responses with status code 5xx",
+			"statistic": "13"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "55"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.image/svg+xml",
+			"description": "Percentage of endpoints with content type image/svg+xml",
+			"statistic": "13"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.image/x-icon",
+			"description": "Percentage of endpoints with content type image/x-icon",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "11"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "8"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.ctype.text/javascript",
+			"description": "Percentage of endpoints with content type text/javascript",
+			"statistic": "2"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "82"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "17"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://webgoat:8080",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "45"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://webgoat:8080",
+			"@host": "webgoat",
+			"@port": "8080",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "40018",
+					"alertRef": "40018",
+					"alert": "SQL Injection",
+					"name": "SQL Injection",
+					"riskcode": "3",
+					"confidence": "1",
+					"riskdesc": "High (Low)",
+					"desc": "<p>SQL injection may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "101",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=%27",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "lang",
+							"attack": "'",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "93",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/assignment5b",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/assignment5b ()(login_count,userid)",
+							"method": "POST",
+							"param": "login_count",
+							"attack": "1;",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "98",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/assignment5b",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/assignment5b ()(login_count,userid)",
+							"method": "POST",
+							"param": "userid",
+							"attack": "'",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "90",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack10",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack10 ()(action_string)",
+							"method": "POST",
+							"param": "action_string",
+							"attack": "'",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "99",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack8",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack8 ()(auth_tan,name)",
+							"method": "POST",
+							"param": "auth_tan",
+							"attack": "3SL99A'(",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "97",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack8",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack8 ()(auth_tan,name)",
+							"method": "POST",
+							"param": "name",
+							"attack": "\"",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "96",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack9",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack9 ()(auth_tan,name)",
+							"method": "POST",
+							"param": "auth_tan",
+							"attack": "3SL99A;",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "91",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjectionAdvanced/attack6a",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjectionAdvanced\/attack6a ()(userid_6a)",
+							"method": "POST",
+							"param": "userid_6a",
+							"attack": "Smith'",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "92",
+							"uri": "http://webgoat:8080/WebGoat/SqlOnlyInputValidation/attack",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlOnlyInputValidation\/attack ()(userid_sql_only_input_validation)",
+							"method": "POST",
+							"param": "userid_sql_only_input_validation",
+							"attack": "Smith'",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "94",
+							"uri": "http://webgoat:8080/WebGoat/SqlOnlyInputValidationOnKeywords/attack",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlOnlyInputValidationOnKeywords\/attack ()(userid_sql_only_input_validation_on_keyw...)",
+							"method": "POST",
+							"param": "userid_sql_only_input_validation_on_keywords",
+							"attack": "Smith;",
+							"evidence": "HTTP/1.1 500",
+							"otherinfo": ""
+						},
+						{
+							"id": "100",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/assignment5a",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/assignment5a ()(account,injection,operator)",
+							"method": "POST",
+							"param": "account",
+							"attack": "Smith AND 1=1 -- ",
+							"evidence": "",
+							"otherinfo": "The page results were successfully manipulated using the boolean conditions [Smith AND 1=1 -- ] and [Smith AND 1=2 -- ]\nThe parameter value being modified was stripped from the HTML output for the purposes of the comparison.\nData was returned for the original parameter.\nThe vulnerability was detected by successfully restricting the data originally returned, by manipulating the parameter."
+						}
+					],
+					"count": "11",
+					"systemic": false,
+					"solution": "<p>Do not trust client side input, even if there is client side validation in place.</p><p>In general, type check all data on the server side.</p><p>If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by '?'</p><p>If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.</p><p>If database Stored Procedures can be used, use them.</p><p>Do *not* concatenate strings into queries in the stored procedure, or use 'exec', 'exec immediate', or equivalent functionality!</p><p>Do not create dynamic SQL queries using simple string concatenation.</p><p>Escape all data received from the client.</p><p>Apply an 'allow list' of allowed characters, or a 'deny list' of disallowed characters in user input.</p><p>Apply the principle of least privilege by using the least privileged database user possible.</p><p>In particular, avoid using the 'sa' or 'db-owner' database users. This does not eliminate SQL injection, but minimizes its impact.</p><p>Grant the minimum database access that is necessary for the application.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</p>",
+					"cweid": "89",
+					"wascid": "19",
+					"sourceid": "138"
+				},
+				{
+					"pluginid": "40018",
+					"alertRef": "40018",
+					"alert": "SQL Injection - Hypersonic SQL",
+					"name": "SQL Injection - Hypersonic SQL",
+					"riskcode": "3",
+					"confidence": "2",
+					"riskdesc": "High (Medium)",
+					"desc": "<p>SQL injection may be possible.</p>",
+					"instances":[ 
+						{
+							"id": "95",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=%27",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjectionMitigations\/servers (column)",
+							"method": "GET",
+							"param": "column",
+							"attack": "'",
+							"evidence": "org.hsql",
+							"otherinfo": "RDBMS [Hypersonic SQL] likely, given error message regular expression [\\Qorg.hsql\\E] matched by the HTML results.\nThe vulnerability was detected by manipulating the parameter to cause a database error message to be returned and recognised."
+						},
+						{
+							"id": "89",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack9",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack9 ()(auth_tan,name)",
+							"method": "POST",
+							"param": "name",
+							"attack": "'",
+							"evidence": "unexpected token:",
+							"otherinfo": "RDBMS [Hypersonic SQL] likely, given error message regular expression [\\QUnexpected token:\\E] matched by the HTML results.\nThe vulnerability was detected by manipulating the parameter to cause a database error message to be returned and recognised."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Do not trust client side input, even if there is client side validation in place.</p><p>In general, type check all data on the server side.</p><p>If the application uses JDBC, use PreparedStatement or CallableStatement, with parameters passed by '?'</p><p>If the application uses ASP, use ADO Command Objects with strong type checking and parameterized queries.</p><p>If database Stored Procedures can be used, use them.</p><p>Do *not* concatenate strings into queries in the stored procedure, or use 'exec', 'exec immediate', or equivalent functionality!</p><p>Do not create dynamic SQL queries using simple string concatenation.</p><p>Escape all data received from the client.</p><p>Apply an 'allow list' of allowed characters, or a 'deny list' of disallowed characters in user input.</p><p>Apply the principle of least privilege by using the least privileged database user possible.</p><p>In particular, avoid using the 'sa' or 'db-owner' database users. This does not eliminate SQL injection, but minimizes its impact.</p><p>Grant the minimum database access that is necessary for the application.</p>",
+					"otherinfo": "<p>RDBMS [Hypersonic SQL] likely, given error message regular expression [\\Qorg.hsql\\E] matched by the HTML results.</p><p>The vulnerability was detected by manipulating the parameter to cause a database error message to be returned and recognised.</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</p>",
+					"cweid": "89",
+					"wascid": "19",
+					"sourceid": "132"
+				},
+				{
+					"pluginid": "10038",
+					"alertRef": "10038-1",
+					"alert": "Content Security Policy (CSP) Header Not Set",
+					"name": "Content Security Policy (CSP) Header Not Set",
+					"riskcode": "2",
+					"confidence": "3",
+					"riskdesc": "Medium (High)",
+					"desc": "<p>Content Security Policy (CSP) is an added layer of security that helps to detect and mitigate certain types of attacks, including Cross Site Scripting (XSS) and data injection attacks. These attacks are used for everything from data theft to site defacement or distribution of malware. CSP provides a set of standard HTTP headers that allow website owners to declare approved sources of content that browsers should be allowed to load on that page \u2014 covered types are JavaScript, CSS, HTML frames, fonts, images and embeddable objects such as Java applets, ActiveX, audio and video files.</p>",
+					"instances":[ 
+						{
+							"id": "15",
+							"uri": "http://webgoat:8080",
+							"nodeName": "http:\/\/webgoat:8080",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=en",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://webgoat:8080/robots.txt",
+							"nodeName": "http:\/\/webgoat:8080\/robots.txt",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://webgoat:8080/sitemap.xml",
+							"nodeName": "http:\/\/webgoat:8080\/sitemap.xml",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": false,
+					"solution": "<p>Ensure that your web server, application server, load balancer, etc. is configured to set the Content-Security-Policy header.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP</p><p>https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html</p><p>https://www.w3.org/TR/CSP/</p><p>https://w3c.github.io/webappsec-csp/</p><p>https://web.dev/articles/csp</p><p>https://caniuse.com/#feat=contentsecuritypolicy</p><p>https://content-security-policy.com/</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "28"
+				},
+				{
+					"pluginid": "10020",
+					"alertRef": "10020-1",
+					"alert": "Missing Anti-clickjacking Header",
+					"name": "Missing Anti-clickjacking Header",
+					"riskcode": "2",
+					"confidence": "2",
+					"riskdesc": "Medium (Medium)",
+					"desc": "<p>The response does not protect against 'ClickJacking' attacks. It should include either Content-Security-Policy with 'frame-ancestors' directive or X-Frame-Options.</p>",
+					"instances":[ 
+						{
+							"id": "8",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						},
+						{
+							"id": "31",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=en",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "x-frame-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": ""
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>Modern Web browsers support the Content-Security-Policy and X-Frame-Options HTTP headers. Ensure one of them is set on all web pages returned by your site/app.</p><p>If you expect the page to be framed only by pages on your server (e.g. it's part of a FRAMESET) then you'll want to use SAMEORIGIN, otherwise if you never expect the page to be framed, you should use DENY. Alternatively consider implementing Content Security Policy's \"frame-ancestors\" directive.</p>",
+					"otherinfo": "",
+					"reference": "<p>https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options</p>",
+					"cweid": "1021",
+					"wascid": "15",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "2",
+					"alertRef": "2",
+					"alert": "Private IP Disclosure",
+					"name": "Private IP Disclosure",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>A private IP (such as 10.x.x.x, 172.x.x.x, 192.168.x.x) or an Amazon EC2 private hostname (for example, ip-10-0-56-78) has been found in the HTTP response body. This information might be helpful for further attacks targeting internal systems.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjectionMitigations\/servers (column)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "192.168.4.0",
+							"otherinfo": "192.168.4.0\n192.168.2.1\n192.168.3.3\n192.168.6.4\n"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Remove the private IP address from the HTTP response body. For comments, use JSP/ASP/PHP comment instead of HTML/JavaScript comment which can be seen by client browsers.</p>",
+					"otherinfo": "<p>192.168.4.0</p><p>192.168.2.1</p><p>192.168.3.3</p><p>192.168.6.4</p><p></p>",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc1918</p>",
+					"cweid": "497",
+					"wascid": "13",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "10021",
+					"alertRef": "10021",
+					"alert": "X-Content-Type-Options Header Missing",
+					"name": "X-Content-Type-Options Header Missing",
+					"riskcode": "1",
+					"confidence": "2",
+					"riskdesc": "Low (Medium)",
+					"desc": "<p>The Anti-MIME-Sniffing header X-Content-Type-Options was not set to 'nosniff'. This allows older versions of Internet Explorer and Chrome to perform MIME-sniffing on the response body, potentially causing the response body to be interpreted and displayed as a content type other than the declared content type. Current (early 2014) and legacy versions of Firefox will use the declared content type (if one is set), rather than performing MIME-sniffing.</p>",
+					"instances":[ 
+						{
+							"id": "3",
+							"uri": "http://webgoat:8080/WebGoat/CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=4128%203214%200002%201999&field2=111",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/CrossSiteScripting\/attack5a (QTY1,QTY2,QTY3,QTY4,field1,field2)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "4",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjectionMitigations\/servers (column)",
+							"method": "GET",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "1",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/assignment5a",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/assignment5a ()(account,injection,operator)",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "5",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/assignment5b",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/assignment5b ()(login_count,userid)",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						},
+						{
+							"id": "2",
+							"uri": "http://webgoat:8080/WebGoat/SqlInjection/attack8",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/SqlInjection\/attack8 ()(auth_tan,name)",
+							"method": "POST",
+							"param": "x-content-type-options",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.\nAt \"High\" threshold this scan rule will not alert on client or server error responses."
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>Ensure that the application/web server sets the Content-Type header appropriately, and that it sets the X-Content-Type-Options header to 'nosniff' for all web pages.</p><p>If possible, ensure that the end user uses a standards-compliant and modern web browser that does not perform MIME-sniffing at all, or that can be directed by the web application/web server to not perform MIME-sniffing.</p>",
+					"otherinfo": "<p>This issue still applies to error type pages (401, 403, 500, etc.) as those pages are often still affected by injection issues, in which case there is still concern for browsers sniffing pages away from their actual content type.</p><p>At \"High\" threshold this scan rule will not alert on client or server error responses.</p>",
+					"reference": "<p>https://learn.microsoft.com/en-us/previous-versions/windows/internet-explorer/ie-developer/compatibility/gg622941(v=vs.85)</p><p>https://owasp.org/www-community/Security_Headers</p>",
+					"cweid": "693",
+					"wascid": "15",
+					"sourceid": "1"
+				},
+				{
+					"pluginid": "10027",
+					"alertRef": "10027",
+					"alert": "Information Disclosure - Suspicious Comments",
+					"name": "Information Disclosure - Suspicious Comments",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response appears to contain suspicious comments which may help an attacker.</p>",
+					"instances":[ 
+						{
+							"id": "22",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "-- free flag images from https://flagicons.l",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"<!-- free flag images from https://flagicons.lipis.dev -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "19",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- Admin panel: visible only",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"<!-- Admin panel: visible only to administrators -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "20",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- language select menu item -->",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!-- language select menu item -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "21",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- user menu item -->",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 3 times, the first in likely comment: \"<!-- user menu item -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "55",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "-- free flag images from https://flagicons.l",
+							"otherinfo": "The following pattern was used: \\bFROM\\b and was detected in likely comment: \"<!-- free flag images from https://flagicons.lipis.dev -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "52",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- Admin panel: visible only",
+							"otherinfo": "The following pattern was used: \\bADMIN\\b and was detected in likely comment: \"<!-- Admin panel: visible only to administrators -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "53",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- language select menu item -->",
+							"otherinfo": "The following pattern was used: \\bSELECT\\b and was detected in likely comment: \"<!-- language select menu item -->\", see evidence field for the suspicious comment/snippet."
+						},
+						{
+							"id": "54",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<!-- user menu item -->",
+							"otherinfo": "The following pattern was used: \\bUSER\\b and was detected 3 times, the first in likely comment: \"<!-- user menu item -->\", see evidence field for the suspicious comment/snippet."
+						}
+					],
+					"count": "8",
+					"systemic": false,
+					"solution": "<p>Remove all comments that return information that may help an attacker and fix any underlying problems they refer to.</p>",
+					"otherinfo": "<p>The following pattern was used: \\bFROM\\b and was detected in likely comment: \"<!-- free flag images from https://flagicons.lipis.dev -->\", see evidence field for the suspicious comment/snippet.</p>",
+					"reference": "",
+					"cweid": "615",
+					"wascid": "13",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "23",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a role=\"menuitem\" tabindex=\"-1\" href=\"#\">User: <span>simran</span></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "71",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<a role=\"menuitem\" tabindex=\"-1\" href=\"#\">User: <span>simran</span></a>",
+							"otherinfo": "Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>Links have been found that do not have traditional href attributes, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "19"
+				},
+				{
+					"pluginid": "10031",
+					"alertRef": "10031",
+					"alert": "User Controllable HTML Element Attribute (Potential XSS)",
+					"name": "User Controllable HTML Element Attribute (Potential XSS)",
+					"riskcode": "0",
+					"confidence": "1",
+					"riskdesc": "Informational (Low)",
+					"desc": "<p>This check looks at user-supplied input in query string parameters and POST data to identify where certain HTML attribute values might be controlled. This provides hot-spot detection for XSS (cross-site scripting) that will require further review by a security analyst to determine exploitability.</p>",
+					"instances":[ 
+						{
+							"id": "79",
+							"uri": "http://webgoat:8080/WebGoat/start.mvc?lang=de",
+							"nodeName": "http:\/\/webgoat:8080\/WebGoat\/start.mvc (lang)",
+							"method": "GET",
+							"param": "lang",
+							"attack": "",
+							"evidence": "",
+							"otherinfo": "User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:\n\nhttp://webgoat:8080/WebGoat/start.mvc?lang=de\n\nappears to include user input in:\na(n) [img] tag [alt] attribute\n\nThe user input found was:\nlang=de\n\nThe user-controlled value was:\ndeutsch"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>Validate all input and sanitize output it before writing to any HTML attributes.</p>",
+					"otherinfo": "<p>User-controlled HTML attribute values were found. Try injecting special characters to see if XSS might be possible. The page at the following URL:</p><p></p><p>http://webgoat:8080/WebGoat/start.mvc?lang=de</p><p></p><p>appears to include user input in:</p><p>a(n) [img] tag [alt] attribute</p><p></p><p>The user input found was:</p><p>lang=de</p><p></p><p>The user-controlled value was:</p><p>deutsch</p>",
+					"reference": "<p>https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html</p>",
+					"cweid": "20",
+					"wascid": "20",
+					"sourceid": "65"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

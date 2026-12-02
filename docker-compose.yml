@@ -1,0 +1,26 @@
+# Isolated test lab. Every port is bound to 127.0.0.1 so nothing is reachable
+# from the network. After the first `docker compose pull`, record the image
+# versions (docker image ls --digests) for the report, and pin them here.
+services:
+  dvwa:
+    image: ghcr.io/digininja/dvwa:latest
+    environment:
+      DB_SERVER: dvwa-db
+    depends_on: [dvwa-db]
+    ports: ["127.0.0.1:4280:80"]
+  dvwa-db:
+    image: docker.io/library/mariadb:10
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: p@ssw0rd
+    volumes: [dvwa-db:/var/lib/mysql]
+  juiceshop:
+    image: bkimminich/juice-shop:latest
+    ports: ["127.0.0.1:3000:3000"]
+  webgoat:
+    image: webgoat/webgoat:latest
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:9090:9090"]
+volumes:
+  dvwa-db:

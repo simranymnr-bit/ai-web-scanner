@@ -1,0 +1,115 @@
+env:
+  contexts:
+  - name: lab
+    urls:
+    - http://webgoat:8080/WebGoat/start.mvc
+    includePaths:
+    - http://webgoat:8080.*
+    excludePaths:
+    - http://webgoat:8080.*logout.*
+    - http://webgoat:8080.*logoff.*
+    - http://webgoat:8080.*signout.*
+    - http://webgoat:8080.*setup.*
+    - http://webgoat:8080.*security\.php.*
+    - http://webgoat:8080.*csrf.*
+    - http://webgoat:8080.*captcha.*
+    - http://webgoat:8080.*upload.*
+    - http://webgoat:8080.*exec.*
+    - http://webgoat:8080.*passw.*
+    - http://webgoat:8080.*delete.*
+    - http://webgoat:8080.*reset.*
+    - http://webgoat:8080.*/run\b.*
+    - http://webgoat:8080.*command.*
+    - http://webgoat:8080.*\bcmd\b.*
+    - http://webgoat:8080.*registration.*
+  parameters:
+    failOnError: true
+    progressToStdout: true
+jobs:
+- type: replacer
+  rules:
+  - description: same session and security level as wsscan
+    url: .*
+    matchType: req_header
+    matchString: Cookie
+    matchRegex: false
+    replacementString: JSESSIONID=56DFC674CC7F550F6D0C675274A4FA47
+- type: requestor
+  requests:
+  - url: http://webgoat:8080/WebGoat/CrossSiteScripting/attack5a?QTY1=1&QTY2=1&QTY3=1&QTY4=1&field1=4128%203214%200002%201999&field2=111
+    method: GET
+  - url: http://webgoat:8080/WebGoat/SqlInjectionMitigations/servers?column=id
+    method: GET
+  - url: http://webgoat:8080/WebGoat/SqlInjection/assignment5a
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: account=Smith&operator=or&injection=%271%27+%3D+%271
+  - url: http://webgoat:8080/WebGoat/SqlInjection/assignment5b
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: login_count=1&userid=1
+  - url: http://webgoat:8080/WebGoat/SqlInjection/attack8
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: name=Smith&auth_tan=3SL99A
+  - url: http://webgoat:8080/WebGoat/SqlInjection/attack9
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: name=Smith&auth_tan=3SL99A
+  - url: http://webgoat:8080/WebGoat/SqlInjection/attack10
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: action_string=login
+  - url: http://webgoat:8080/WebGoat/SqlInjectionAdvanced/attack6a
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: userid_6a=Smith
+  - url: http://webgoat:8080/WebGoat/SqlOnlyInputValidation/attack
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: userid_sql_only_input_validation=Smith
+  - url: http://webgoat:8080/WebGoat/SqlOnlyInputValidationOnKeywords/attack
+    method: POST
+    headers:
+    - 'Content-Type: application/x-www-form-urlencoded'
+    data: userid_sql_only_input_validation_on_keywords=Smith
+- type: spider
+  parameters:
+    context: lab
+    url: http://webgoat:8080/WebGoat/start.mvc
+    maxDuration: 5
+    maxDepth: 1
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: activeScan
+  parameters:
+    context: lab
+    maxScanDurationInMins: 20
+  policyDefinition:
+    defaultStrength: medium
+    defaultThreshold: 'off'
+    rules:
+    - id: 40012
+      name: Cross Site Scripting (Reflected)
+      strength: medium
+      threshold: medium
+    - id: 40018
+      name: SQL Injection
+      strength: medium
+      threshold: medium
+- type: passiveScan-wait
+  parameters:
+    maxDuration: 5
+- type: report
+  parameters:
+    template: traditional-json
+    reportDir: /zap/wrk
+    reportFile: zap-webgoat-default-run3

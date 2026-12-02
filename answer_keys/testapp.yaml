@@ -1,0 +1,12 @@
+# Answer key for the tiny test application in testapp/app.py.
+app: testapp
+levels: [low, medium, impossible]
+entries:
+  - {page: /search,  param: q,        type: xss,  vulnerable_levels: [low, medium]}
+  - {page: /greet,   param: name,     type: xss,  vulnerable_levels: [low, medium]}
+  - {page: /login,   param: username, type: xss,  vulnerable_levels: []}
+  - {page: /news,    param: page,     type: xss,  vulnerable_levels: []}
+  - {page: /profile, param: tab,      type: xss,  vulnerable_levels: []}
+  - {page: /item,    param: id,       type: sqli, vulnerable_levels: [low, medium]}
+  - {page: /sort,    param: order,    type: sqli, vulnerable_levels: [low, medium]}
+  - {page: /lookup,  param: code,     type: sqli, vulnerable_levels: []}

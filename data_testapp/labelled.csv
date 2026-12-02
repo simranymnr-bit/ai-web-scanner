@@ -1,0 +1,197 @@
+check,page,param,location,method,url,probe,reflected,raw_special,encoded_special,reflection_count,context,content_is_html,status,base_status,status_changed,status_5xx,len_change_ratio,time_delta,db_error_family,new_db_error,strict,severity,detail,scan_id,app,level,label,label_source
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:plain,1,0,0,1,html,1,200,200,0,0,0.020202020202020204,-8.624978363513947e-06,none,0,0,0.8,wsxbdf1231a,4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:quotes_angles,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,4.333397373557091e-05,none,0,1,0.8,"wsx0b1751ff'""<>",4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:in_tag,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,1.2375006917864084e-05,none,0,1,0.8,<wsxce489c93>,4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:upper_tag,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,-1.1458003427833319e-05,none,0,1,0.8,<WSXD68B20DB>,4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:close_tag,1,1,0,1,html,1,200,200,0,0,0.030303030303030304,2.7875998057425022e-05,none,0,1,0.8,</wsx82ec6c84>,4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:angles_only,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,7.412501145154238e-05,none,0,1,0.8,wsxa0a39c88<>,4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_double,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,0.0005410840385593474,none,0,1,0.8,"""wsx0bc47984=""x",4e150dff,testapp,low,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_single,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,0.00015920901205390692,none,0,1,0.8,'wsxe56ecd27='x,4e150dff,testapp,low,1,key
+xss,/item,id,query,GET,http://127.0.0.1:5055/item,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.37349397590361444,0.00019124994287267327,none,0,0,0.8,'wsxee89d268='x,4e150dff,testapp,low,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:single_quote,0,0,0,0,none,1,200,200,0,0,0.35542168674698793,-1.4456978533416986e-05,sqlite,1,1,1.0,',4e150dff,testapp,low,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_bracket,0,0,0,0,none,1,200,200,0,0,0.39357429718875503,-0.00012649904238060117,sqlite,1,1,1.0,'),4e150dff,testapp,low,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_double_quote,0,0,0,0,none,1,200,200,0,0,0.36947791164658633,-0.00011924997670575976,sqlite,1,1,1.0,"'""",4e150dff,testapp,low,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:number_quote,0,0,0,0,none,1,200,200,0,0,0.3534136546184739,-6.112497067078948e-05,sqlite,1,1,1.0,1',4e150dff,testapp,low,1,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:plain,1,0,0,1,comment,1,200,200,0,0,0.036101083032490974,-5.0667033065110445e-05,none,0,0,0.8,wsx07d15831,4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:quotes_angles,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,3.7919962778687477e-06,none,0,1,0.8,"wsx54fe42a0'""<>",4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:in_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,-6.4579653553664684e-06,none,0,1,0.8,<wsxc0e18744>,4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:upper_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,0.0002376670017838478,none,0,1,0.8,<WSXDBB40C6E>,4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:close_tag,1,1,0,1,comment,1,200,200,0,0,0.04693140794223827,0.0005667490186169744,none,0,1,0.8,</wsx8e49d40b>,4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:angles_only,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,0.00012400001287460327,none,0,1,0.8,wsx02ffacfa<>,4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_double,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,2.320797648280859e-05,none,0,1,0.8,"""wsx542f1b71=""x",4e150dff,testapp,low,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_single,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,-6.220897193998098e-05,none,0,1,0.8,'wsxbb44208a='x,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:plain,1,0,0,1,script,1,200,200,0,0,0.023890784982935155,4.62090247310698e-05,none,0,0,0.8,wsx657f1a76,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:quotes_angles,1,0,1,1,script,1,200,200,0,0,0.07508532423208192,1.1958007235080004e-05,none,0,0,0.8,"wsxe444f68c'""<>",4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:in_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,8.604198228567839e-05,none,0,0,0.8,<wsxde3d8f2e>,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:upper_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,0.0005757080507464707,none,0,0,0.8,<WSXBB8B3CE1>,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:close_tag,1,0,1,1,script,1,200,200,0,0,0.06825938566552901,0.00019741698633879423,none,0,0,0.8,</wsx70ec3a93>,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:angles_only,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,1.3917044270783663e-05,none,0,0,0.8,wsx9fb8b06f<>,4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_double,1,0,1,1,script,1,200,200,0,0,0.04436860068259386,-4.795799031853676e-05,none,0,0,0.8,"""wsx37dcebbc=""x",4e150dff,testapp,low,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_single,1,1,0,1,script,1,200,200,0,0,0.03754266211604096,-4.999997327104211e-05,none,0,1,0.8,'wsx7ded0e8c='x,4e150dff,testapp,low,0,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:single_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-7.950002327561378e-05,none,0,0,1.0,',4e150dff,testapp,low,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:double_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-4.791701212525368e-05,none,0,0,1.0,"""",4e150dff,testapp,low,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:backslash,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,1.1208001524209976e-05,none,0,0,1.0,\,4e150dff,testapp,low,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:quote_bracket,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-1.833401620388031e-05,none,0,0,1.0,'),4e150dff,testapp,low,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:quote_double_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-4.7708977945148945e-05,none,0,0,1.0,"'""",4e150dff,testapp,low,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:number_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,1.5207973774522543e-05,none,0,0,1.0,1',4e150dff,testapp,low,1,key
+xss,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,xss:plain,1,0,0,1,html,1,200,200,0,0,0.012280701754385965,-5.574995884671807e-05,none,0,0,0.8,wsxe4d758f4,4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:single_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,5.929201142862439e-05,none,0,0,1.0,',4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,0.00013862602645531297,none,0,0,1.0,"""",4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:backslash,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,0.00027470901841297746,none,0,0,1.0,\,4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_bracket,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-2.99159437417984e-05,none,0,0,1.0,'),4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,3.9375037886202335e-05,none,0,0,1.0,"'""",4e150dff,testapp,low,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:number_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-1.4457909855991602e-05,none,0,0,1.0,1',4e150dff,testapp,low,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:plain,1,0,0,1,html,1,200,200,0,0,0.011764705882352941,0.00011733401333913207,none,0,0,0.8,wsxa39ff21a,4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:quotes_angles,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,-2.924998989328742e-05,none,0,1,0.8,"wsxba5c0b2c'""<>",4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:in_tag,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,-0.00021483300952240825,none,0,1,0.8,<wsxff571f39>,4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:upper_tag,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,-0.00011404097313061357,none,0,1,0.8,<WSX064544F7>,4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:close_tag,1,1,0,1,html,1,200,200,0,0,0.018823529411764704,-0.00011087494203820825,none,0,1,0.8,</wsx8a6aae05>,4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:angles_only,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,-0.00012358295498415828,none,0,1,0.8,wsx9c42a319<>,4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_double,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,-0.0001913749729283154,none,0,1,0.8,"""wsxeeb50dc9=""x",4e150dff,testapp,low,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_single,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,8.820806397125125e-05,none,0,1,0.8,'wsxb6668ed5='x,4e150dff,testapp,low,1,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:plain,1,0,0,1,html,1,200,200,0,0,0.02617801047120419,-0.0001688329502940178,none,0,0,0.8,wsx3ffc74ed,4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:quotes_angles,1,0,1,1,html,1,200,200,0,0,0.07853403141361257,-0.00022962491493672132,none,0,0,0.8,"wsx8d59b381'""<>",4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:in_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.00026362499920651317,none,0,0,0.8,<wsx2732e2da>,4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:upper_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.0001920829527080059,none,0,0,0.8,<WSXAAC68FD6>,4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:close_tag,1,0,1,1,html,1,200,200,0,0,0.049738219895287955,-3.412493970245123e-05,none,0,0,0.8,</wsxdb22a1da>,4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:angles_only,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.00020129192853346467,none,0,0,0.8,wsx1f217aa5<>,4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_double,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,-0.00018283294048160315,none,0,0,0.8,"""wsx767444a3=""x",4e150dff,testapp,low,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,-0.00021437497343868017,none,0,0,0.8,'wsx598df21e='x,4e150dff,testapp,low,0,key
+header,/,content-security-policy,header,GET,http://127.0.0.1:5055/,header:content-security-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.5,10 of 10 pages,4e150dff,testapp,low,1,direct
+header,/,permissions-policy,header,GET,http://127.0.0.1:5055/,header:permissions-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,4e150dff,testapp,low,1,direct
+header,/,referrer-policy,header,GET,http://127.0.0.1:5055/,header:referrer-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,4e150dff,testapp,low,1,direct
+header,/,version-disclosure,header,GET,http://127.0.0.1:5055/,header:version-disclosure,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.3,10 of 10 pages,4e150dff,testapp,low,1,direct
+header,/,x-frame-options,header,GET,http://127.0.0.1:5055/,header:x-frame-options,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.4,10 of 10 pages,4e150dff,testapp,low,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:httponly,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.5,cookie sid set without httponly,4e150dff,testapp,low,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie sid set without samesite,4e150dff,testapp,low,1,direct
+cookie,/,prefs,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie prefs set without samesite,4e150dff,testapp,low,1,direct
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:plain,1,0,0,1,html,1,200,200,0,0,0.020202020202020204,-0.00030920899007469416,none,0,0,0.8,wsx406b5bc5,ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:quotes_angles,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,-0.00042629195377230644,none,0,1,0.8,"wsx91b18160'""<>",ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:in_tag,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,-0.0004760419833473861,none,0,1,0.8,<wsx97a86973>,ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:upper_tag,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,-0.0003737499937415123,none,0,1,0.8,<WSX17FE0F6E>,ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:close_tag,1,1,0,1,html,1,200,200,0,0,0.030303030303030304,-0.0003880419535562396,none,0,1,0.8,</wsxd05bc9b8>,ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:angles_only,1,1,0,1,html,1,200,200,0,0,0.026936026936026935,-0.00037412496749311686,none,0,1,0.8,wsx5b0eb435<>,ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_double,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,-0.0003073749830946326,none,0,1,0.8,"""wsxf2009c06=""x",ad581b61,testapp,medium,1,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_single,1,1,0,1,html,1,200,200,0,0,0.03367003367003367,-0.0003405000315979123,none,0,1,0.8,'wsx4fa2fdbe='x,ad581b61,testapp,medium,1,key
+xss,/item,id,query,GET,http://127.0.0.1:5055/item,xss:plain,1,0,0,1,html,1,200,200,0,0,0.4036144578313253,-6.604107329621911e-05,none,0,0,0.8,wsxfebad6de,ad581b61,testapp,medium,0,key
+xss,/item,id,query,GET,http://127.0.0.1:5055/item,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.37349397590361444,-9.50000248849392e-05,none,0,0,0.8,'wsxaa1f8460='x,ad581b61,testapp,medium,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:single_quote,0,0,0,0,none,1,200,200,0,0,0.3714859437751004,2.5291985366493464e-05,sqlite,1,1,1.0,',ad581b61,testapp,medium,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:double_quote,0,0,0,0,none,1,200,200,0,0,0.3815261044176707,0.0001402910565957427,sqlite,1,1,1.0,"""",ad581b61,testapp,medium,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:backslash,0,0,0,0,none,1,200,200,0,0,0.39156626506024095,4.51250234618783e-05,sqlite,1,1,1.0,\,ad581b61,testapp,medium,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_bracket,0,0,0,0,none,1,200,200,0,0,0.3714859437751004,0.0004778740112669766,sqlite,1,1,1.0,'),ad581b61,testapp,medium,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_double_quote,0,0,0,0,none,1,200,200,0,0,0.3714859437751004,0.0004550419980660081,sqlite,1,1,1.0,"'""",ad581b61,testapp,medium,1,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:number_quote,0,0,0,0,none,1,200,200,0,0,0.3714859437751004,7.862504571676254e-05,sqlite,1,1,1.0,1',ad581b61,testapp,medium,1,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:plain,1,0,0,1,comment,1,200,200,0,0,0.036101083032490974,2.4457986000925303e-05,none,0,0,0.8,wsx0da25f4f,ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:quotes_angles,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,6.0623977333307266e-05,none,0,1,0.8,"wsxd863ef29'""<>",ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:in_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,5.224900087341666e-05,none,0,1,0.8,<wsxee3307b7>,ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:upper_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,0.0001308739883825183,none,0,1,0.8,<WSX5FCD3814>,ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:close_tag,1,1,0,1,comment,1,200,200,0,0,0.04693140794223827,0.0001135410275310278,none,0,1,0.8,</wsxc411509d>,ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:angles_only,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,0.00010604097042232752,none,0,1,0.8,wsxb6d2b185<>,ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_double,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,0.00010666594607755542,none,0,1,0.8,"""wsxc41ccac8=""x",ad581b61,testapp,medium,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_single,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,0.00010833196574822068,none,0,1,0.8,'wsxed5493cf='x,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:plain,1,0,0,1,script,1,200,200,0,0,0.023890784982935155,1.683394657447934e-05,none,0,0,0.8,wsx69c17f7e,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:quotes_angles,1,0,1,1,script,1,200,200,0,0,0.07508532423208192,8.579198038205504e-05,none,0,0,0.8,"wsxacb2ecea'""<>",ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:in_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,0.00011387496488168836,none,0,0,0.8,<wsx53180484>,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:upper_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,7.054192246869206e-05,none,0,0,0.8,<WSXA1D93415>,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:close_tag,1,0,1,1,script,1,200,200,0,0,0.06825938566552901,-9.250070434063673e-06,none,0,0,0.8,</wsx599f39b2>,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:angles_only,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,0.0001848749234341085,none,0,0,0.8,wsxc56f27dd<>,ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_double,1,0,1,1,script,1,200,200,0,0,0.04436860068259386,6.404198938980699e-05,none,0,0,0.8,"""wsx5088ff0b=""x",ad581b61,testapp,medium,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_single,1,1,0,1,script,1,200,200,0,0,0.03754266211604096,-5.962507566437125e-05,none,0,1,0.8,'wsxf30cb1ca='x,ad581b61,testapp,medium,0,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:single_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.00016779202269390225,none,0,0,1.0,',ad581b61,testapp,medium,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:double_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.0007101669907569885,none,0,0,1.0,"""",ad581b61,testapp,medium,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:backslash,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.0007995410123839974,none,0,0,1.0,\,ad581b61,testapp,medium,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:quote_bracket,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.0008373750024475157,none,0,0,1.0,'),ad581b61,testapp,medium,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:quote_double_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.000798082968685776,none,0,0,1.0,"'""",ad581b61,testapp,medium,1,key
+sqli,/sort,order,query,GET,http://127.0.0.1:5055/sort,sqli:number_quote,0,0,0,0,none,1,500,200,1,1,0.8041958041958042,-0.0009290410089306533,none,0,0,1.0,1',ad581b61,testapp,medium,1,key
+xss,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,xss:plain,1,0,0,1,html,1,200,200,0,0,0.012280701754385965,7.01249809935689e-05,none,0,0,0.8,wsx1db59c9b,ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:single_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-8.512497879564762e-05,none,0,0,1.0,',ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-0.00030591594986617565,none,0,0,1.0,"""",ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:backslash,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-0.0002902079722844064,none,0,0,1.0,\,ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_bracket,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-0.00027820898685604334,none,0,0,1.0,'),ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-0.0002022079424932599,none,0,0,1.0,"'""",ad581b61,testapp,medium,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:number_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-0.00017866701819002628,none,0,0,1.0,1',ad581b61,testapp,medium,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:plain,1,0,0,1,html,1,200,200,0,0,0.011764705882352941,-6.262498209252954e-05,none,0,0,0.8,wsx0ddecd40,ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:quotes_angles,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,-7.270899368450046e-05,none,0,1,0.8,"wsx3af44af7'""<>",ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:in_tag,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,0.00043691706378012896,none,0,1,0.8,<wsxad3a09b5>,ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:upper_tag,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,-3.087497316300869e-05,none,0,1,0.8,<WSX3CBA6BB3>,ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:close_tag,1,1,0,1,html,1,200,200,0,0,0.018823529411764704,0.00012991606490686536,none,0,1,0.8,</wsx56ef03e9>,ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:angles_only,1,1,0,1,html,1,200,200,0,0,0.01647058823529412,0.0002043750719167292,none,0,1,0.8,wsx9241305e<>,ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_double,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,7.87398312240839e-06,none,0,1,0.8,"""wsx504ed409=""x",ad581b61,testapp,medium,1,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_single,1,1,0,1,html,1,200,200,0,0,0.021176470588235293,5.9542013332247734e-05,none,0,1,0.8,'wsxaee42471='x,ad581b61,testapp,medium,1,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:plain,1,0,0,1,html,1,200,200,0,0,0.02617801047120419,-0.00024454202502965927,none,0,0,0.8,wsxaf2374f1,ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:quotes_angles,1,0,1,1,html,1,200,200,0,0,0.07853403141361257,-0.00032408401602879167,none,0,0,0.8,"wsx5c2617e1'""<>",ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:in_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.00035637494875118136,none,0,0,0.8,<wsx5efa4291>,ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:upper_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.0003914170083589852,none,0,0,0.8,<WSXE908F9CC>,ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:close_tag,1,0,1,1,html,1,200,200,0,0,0.049738219895287955,-0.00029020902002230287,none,0,0,0.8,</wsx0e77b3bd>,ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:angles_only,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-0.0001526669948361814,none,0,0,0.8,wsx39af7750<>,ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_double,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,5.410402081906796e-07,none,0,0,0.8,"""wsxa409e5f4=""x",ad581b61,testapp,medium,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,-0.00010966695845127106,none,0,0,0.8,'wsxfde703a8='x,ad581b61,testapp,medium,0,key
+header,/,content-security-policy,header,GET,http://127.0.0.1:5055/,header:content-security-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.5,10 of 10 pages,ad581b61,testapp,medium,1,direct
+header,/,permissions-policy,header,GET,http://127.0.0.1:5055/,header:permissions-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,ad581b61,testapp,medium,1,direct
+header,/,referrer-policy,header,GET,http://127.0.0.1:5055/,header:referrer-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,ad581b61,testapp,medium,1,direct
+header,/,version-disclosure,header,GET,http://127.0.0.1:5055/,header:version-disclosure,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.3,10 of 10 pages,ad581b61,testapp,medium,1,direct
+header,/,x-frame-options,header,GET,http://127.0.0.1:5055/,header:x-frame-options,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.4,10 of 10 pages,ad581b61,testapp,medium,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:httponly,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.5,cookie sid set without httponly,ad581b61,testapp,medium,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie sid set without samesite,ad581b61,testapp,medium,1,direct
+cookie,/,prefs,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie prefs set without samesite,ad581b61,testapp,medium,1,direct
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:plain,1,0,0,1,html,1,200,200,0,0,0.020202020202020204,-3.125000512227416e-05,none,0,0,0.8,wsx0618202e,7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:quotes_angles,1,0,1,1,html,1,200,200,0,0,0.08754208754208755,4.354200791567564e-05,none,0,0,0.8,"wsxf17f222f'""<>",7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:in_tag,1,0,1,1,html,1,200,200,0,0,0.04713804713804714,3.095803549513221e-05,none,0,0,0.8,<wsx90d3c4e0>,7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:upper_tag,1,0,1,1,html,1,200,200,0,0,0.04713804713804714,6.71250163577497e-05,none,0,0,0.8,<WSX5C820218>,7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:close_tag,1,0,1,1,html,1,200,200,0,0,0.050505050505050504,6.162503268569708e-05,none,0,0,0.8,</wsxd9a1ea37>,7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:angles_only,1,0,1,1,html,1,200,200,0,0,0.04713804713804714,5.237502045929432e-05,none,0,0,0.8,wsxf3fee667<>,7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_double,1,0,1,1,html,1,200,200,0,0,0.06734006734006734,8.033402264118195e-05,none,0,0,0.8,"""wsxd432d07c=""x",7940e663,testapp,impossible,0,key
+xss,/search,q,query,GET,http://127.0.0.1:5055/search,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.06734006734006734,5.00003807246685e-06,none,0,0,0.8,'wsx7917f1ef='x,7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:single_quote,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,-2.3957923986017704e-05,none,0,0,1.0,',7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:double_quote,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,-2.266594674438238e-05,none,0,0,1.0,"""",7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:backslash,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,0.0008177500567398965,none,0,0,1.0,\,7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_bracket,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,0.00035954208578914404,none,0,0,1.0,'),7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:quote_double_quote,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,0.00013783405302092433,none,0,0,1.0,"'""",7940e663,testapp,impossible,0,key
+sqli,/item,id,query,GET,http://127.0.0.1:5055/item,sqli:number_quote,0,0,0,0,none,1,200,200,0,0,0.4959839357429719,3.459048457443714e-06,none,0,0,1.0,1',7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:plain,1,0,0,1,comment,1,200,200,0,0,0.036101083032490974,7.308396743610501e-05,none,0,0,0.8,wsx320a9cdd,7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:quotes_angles,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,7.958296919241548e-05,none,0,1,0.8,"wsx9c68d3e1'""<>",7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:in_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,8.358299965038896e-05,none,0,1,0.8,<wsxfe96f1d2>,7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:upper_tag,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,3.437494160607457e-05,none,0,1,0.8,<WSX16430BB9>,7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:close_tag,1,1,0,1,comment,1,200,200,0,0,0.04693140794223827,5.566695472225547e-05,none,0,1,0.8,</wsxb13c7a6c>,7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:angles_only,1,1,0,1,comment,1,200,200,0,0,0.04332129963898917,0.00011995795648545027,none,0,1,0.8,wsxe72eb022<>,7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_double,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,6.283295806497335e-05,none,0,1,0.8,"""wsx189c39dd=""x",7940e663,testapp,impossible,0,key
+xss,/news,page,query,GET,http://127.0.0.1:5055/news,xss:attr_break_single,1,1,0,1,comment,1,200,200,0,0,0.05054151624548736,8.641695603728294e-05,none,0,1,0.8,'wsx988c19a9='x,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:plain,1,0,0,1,script,1,200,200,0,0,0.023890784982935155,-1.2581993360072374e-05,none,0,0,0.8,wsx864983ff,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:quotes_angles,1,0,1,1,script,1,200,200,0,0,0.07508532423208192,6.950105307623744e-05,none,0,0,0.8,"wsx637b856a'""<>",7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:in_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,0.0001405010698363185,none,0,0,0.8,<wsxb2f3cd13>,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:upper_tag,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,6.912508979439735e-05,none,0,0,0.8,<WSXD949B062>,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:close_tag,1,0,1,1,script,1,200,200,0,0,0.06825938566552901,9.416707325726748e-05,none,0,0,0.8,</wsxa7b99391>,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:angles_only,1,0,1,1,script,1,200,200,0,0,0.06484641638225255,0.00012566702207550406,none,0,0,0.8,wsxe88c1602<>,7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_double,1,0,1,1,script,1,200,200,0,0,0.04436860068259386,7.787509821355343e-05,none,0,0,0.8,"""wsx4c744163=""x",7940e663,testapp,impossible,0,key
+xss,/profile,tab,query,GET,http://127.0.0.1:5055/profile,xss:attr_break_single,1,1,0,1,script,1,200,200,0,0,0.03754266211604096,9.004207095131278e-05,none,0,1,0.8,'wsx8b8d6a73='x,7940e663,testapp,impossible,0,key
+xss,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,xss:plain,1,0,0,1,html,1,200,200,0,0,0.012280701754385965,3.57499229721725e-05,none,0,0,0.8,wsx8d132924,7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:single_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,0.000306915957480669,none,0,0,1.0,',7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,0.0003465829649940133,none,0,0,1.0,"""",7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:backslash,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,6.358296377584338e-05,none,0,0,1.0,\,7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_bracket,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,6.037496495991945e-05,none,0,0,1.0,'),7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:quote_double_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-4.083034582436085e-06,none,0,0,1.0,"'""",7940e663,testapp,impossible,0,key
+sqli,/lookup,code,query,GET,http://127.0.0.1:5055/lookup,sqli:number_quote,0,0,0,0,none,1,400,200,1,0,0.5491228070175439,-5.679205060005188e-05,none,0,0,1.0,1',7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:plain,1,0,0,1,html,1,200,200,0,0,0.011764705882352941,-0.0002738750190474093,none,0,0,0.8,wsx0008e190,7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:quotes_angles,1,0,1,1,html,1,200,200,0,0,0.058823529411764705,-0.00026812503347173333,none,0,0,0.8,"wsx08997423'""<>",7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:in_tag,1,0,1,1,html,1,200,200,0,0,0.03058823529411765,-0.00020833301823586226,none,0,0,0.8,<wsx802c5766>,7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:upper_tag,1,0,1,1,html,1,200,200,0,0,0.03058823529411765,0.00012958399020135403,none,0,0,0.8,<WSXBBE89014>,7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:close_tag,1,0,1,1,html,1,200,200,0,0,0.03294117647058824,-0.0001503330422565341,none,0,0,0.8,</wsx05e74f0c>,7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:angles_only,1,0,1,1,html,1,200,200,0,0,0.03058823529411765,-0.0003248749999329448,none,0,0,0.8,wsx53a5cfae<>,7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_double,1,0,1,1,html,1,200,200,0,0,0.04470588235294118,-0.00020220904843881726,none,0,0,0.8,"""wsx776dd05f=""x",7940e663,testapp,impossible,0,key
+xss,/greet,name,form,POST,http://127.0.0.1:5055/greet,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.04470588235294118,-0.00019870803225785494,none,0,0,0.8,'wsx759d2cd8='x,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:plain,1,0,0,1,html,1,200,200,0,0,0.02617801047120419,-1.1916039511561394e-05,none,0,0,0.8,wsxb089c755,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:quotes_angles,1,0,1,1,html,1,200,200,0,0,0.07853403141361257,-2.4916022084653378e-05,none,0,0,0.8,"wsxd0daf84e'""<>",7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:in_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-3.52489878423512e-05,none,0,0,0.8,<wsxd5aaa668>,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:upper_tag,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,0.00016587594291195273,none,0,0,0.8,<WSX5BA9FB70>,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:close_tag,1,0,1,1,html,1,200,200,0,0,0.049738219895287955,0.00044487498234957457,none,0,0,0.8,</wsx1271c26e>,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:angles_only,1,0,1,1,html,1,200,200,0,0,0.04712041884816754,-1.3166049029678106e-05,none,0,0,0.8,wsx9c81f5ca<>,7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_double,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,-0.00013025000225752592,none,0,0,0.8,"""wsx0736fd9b=""x",7940e663,testapp,impossible,0,key
+xss,/login,username,form,POST,http://127.0.0.1:5055/login,xss:attr_break_single,1,0,1,1,html,1,200,200,0,0,0.06282722513089005,-0.00012662401422858238,none,0,0,0.8,'wsx77ba6d1a='x,7940e663,testapp,impossible,0,key
+header,/,content-security-policy,header,GET,http://127.0.0.1:5055/,header:content-security-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.5,10 of 10 pages,7940e663,testapp,impossible,1,direct
+header,/,permissions-policy,header,GET,http://127.0.0.1:5055/,header:permissions-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,7940e663,testapp,impossible,1,direct
+header,/,referrer-policy,header,GET,http://127.0.0.1:5055/,header:referrer-policy,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.2,10 of 10 pages,7940e663,testapp,impossible,1,direct
+header,/,version-disclosure,header,GET,http://127.0.0.1:5055/,header:version-disclosure,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.3,10 of 10 pages,7940e663,testapp,impossible,1,direct
+header,/,x-frame-options,header,GET,http://127.0.0.1:5055/,header:x-frame-options,0,0,0,0,none,1,200,200,0,0,0.0,0.0,none,0,1,0.4,10 of 10 pages,7940e663,testapp,impossible,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:httponly,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.5,cookie sid set without httponly,7940e663,testapp,impossible,1,direct
+cookie,/,sid,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie sid set without samesite,7940e663,testapp,impossible,1,direct
+cookie,/,prefs,cookie,GET,http://127.0.0.1:5055/,cookie:samesite,0,0,0,0,none,0,0,0,0,0,0.0,0.0,none,0,1,0.4,cookie prefs set without samesite,7940e663,testapp,impossible,1,direct
