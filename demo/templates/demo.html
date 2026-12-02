@@ -18,7 +18,6 @@
   body { margin: 0; font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--soft); }
   a { color: var(--accent); }
 
-  /* Top bar with one pill per step */
   header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line);
            display: flex; align-items: center; gap: 16px; padding: 10px 24px; backdrop-filter: blur(6px); }
   header .brand { font-weight: 700; white-space: nowrap; }
@@ -117,7 +116,6 @@
   <span class="hint">← → to move between steps</span>
 </header>
 
-<!-- 1. The problem -->
 <section id="intro" data-title="Problem">
   <div class="wrap">
     <div class="step">MSc project · Simran · B01847721</div>
@@ -135,7 +133,6 @@
   </div>
 </section>
 
-<!-- 2. How it works -->
 <section id="how" data-title="How it works">
   <div class="wrap">
     <div class="step">Step 2</div>
@@ -155,7 +152,6 @@
   </div>
 </section>
 
-<!-- 3. Live attacks -->
 <section id="attacks" data-title="Live attacks">
   <div class="wrap">
     <div class="step">Step 3 · live</div>
@@ -199,7 +195,6 @@
   </div>
 </section>
 
-<!-- 4. Safety guard -->
 <section id="safety" data-title="Safety guard">
   <div class="wrap">
     <div class="step">Step 4 · live</div>
@@ -222,7 +217,6 @@
   </div>
 </section>
 
-<!-- 5. Live scan -->
 <section id="scan" data-title="Run the scanner">
   <div class="wrap">
     <div class="step">Step 5 · live</div>
@@ -249,7 +243,6 @@
   </div>
 </section>
 
-<!-- 6. Real results -->
 <section id="results" data-title="Results">
   <div class="wrap">
     <div class="step">Step 6</div>
@@ -281,7 +274,6 @@
   </div>
 </section>
 
-<!-- 7. Report page -->
 <section id="report" data-title="Report">
   <div class="wrap">
     <div class="step">Step 7</div>
@@ -296,7 +288,6 @@
   </div>
 </section>
 
-<!-- 8. Tests -->
 <section id="tests" data-title="Tests">
   <div class="wrap">
     <div class="step">Step 8 · live</div>
@@ -310,7 +301,6 @@
   </div>
 </section>
 
-<!-- 9. Limitations -->
 <section id="limits" data-title="Limits & Q&A">
   <div class="wrap">
     <div class="step">Step 9</div>
@@ -325,7 +315,6 @@
 </section>
 
 <script>
-// ---------- Step navigation ----------
 const sections = [...document.querySelectorAll('section')];
 const nav = document.getElementById('nav');
 sections.forEach((s, i) => {
@@ -344,7 +333,7 @@ function currentIndex() {
 function markActive() {
   const i = currentIndex();
   links.forEach((a, j) => a.classList.toggle('active', i === j));
-  const a = links[i];  // keep the active pill visible in the bar without moving the page
+  const a = links[i];
   if (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth) nav.scrollLeft = a.offsetLeft - 8;
 }
 window.addEventListener('scroll', markActive, { passive: true });
@@ -363,7 +352,6 @@ function setSeg(seg, attr, value) {
 }
 function setBadge(el, kind, text) { el.className = 'badge ' + kind; el.textContent = text; }
 
-// ---------- Live attacks ----------
 const PRESETS = {
   sqli: [
     { label: 'Normal request', value: '1', say: 'A normal lookup: the page shows one item. This is the baseline the scanner compares against.' },
@@ -447,7 +435,6 @@ valueInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendAttack(
 renderPresets();
 sendAttack();
 
-// ---------- Safety guard ----------
 const safetyUrl = document.getElementById('safetyUrl');
 async function checkSafety() {
   const r = await (await fetch('/api/safety?url=' + encodeURIComponent(safetyUrl.value))).json();
@@ -458,7 +445,6 @@ document.querySelectorAll('#safetyPresets button').forEach(b => b.onclick = () =
 document.getElementById('safetyCheck').onclick = checkSafety;
 safetyUrl.addEventListener('keydown', e => { if (e.key === 'Enter') checkSafety(); });
 
-// ---------- Live scan and tests ----------
 const fmt = x => x === null || x === undefined ? '–' : Number(x).toFixed(2);
 function esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 

@@ -39,8 +39,8 @@ def create_app():
         resp.headers["X-Content-Type-Options"] = "nosniff"
         resp.headers["Server"] = "TestApp/1.2"
         if "sid" not in request.cookies:
-            resp.set_cookie("sid", secrets.token_hex(8))                 # no HttpOnly, no SameSite
-            resp.set_cookie("prefs", "compact", httponly=True)          # no SameSite
+            resp.set_cookie("sid", secrets.token_hex(8))
+            resp.set_cookie("prefs", "compact", httponly=True)
         return resp
 
     @app.route("/")
@@ -54,7 +54,7 @@ def create_app():
     def about():
         return page("About", "<p>Nothing to test here.</p>")
 
-    @app.route("/search")  # reflected XSS at low and medium
+    @app.route("/search")
     def search():
         q = request.args.get("q", "")
         if level() == "medium":
@@ -63,7 +63,7 @@ def create_app():
             q = html.escape(q)
         return page("Search", f"<form><input name='q'></form><p>Results for {q}: none.</p>")
 
-    @app.route("/greet", methods=["GET", "POST"])  # reflected XSS behind a rotating token
+    @app.route("/greet", methods=["GET", "POST"])
     def greet():
         sid = request.cookies.get("sid", "anon")
         if request.method == "POST":
@@ -79,7 +79,7 @@ def create_app():
                     f"<input type='hidden' name='user_token' value='{tokens[sid]}'>"
                     "<input type='submit' name='go' value='Greet'></form>")
 
-    @app.route("/item")  # error-based SQL injection at low and medium
+    @app.route("/item")
     def item():
         raw = request.args.get("id", "1")
         try:
@@ -96,7 +96,7 @@ def create_app():
         names = ", ".join(r[0] for r in rows) or "no item"
         return page("Item", f"<p>Item: {names}</p><p>{'Our fruit is fresh every day. ' * 8}</p>")
 
-    @app.route("/login", methods=["GET", "POST"])  # always encodes: safe
+    @app.route("/login", methods=["GET", "POST"])
     def login():
         msg = ""
         if request.method == "POST":
@@ -104,17 +104,17 @@ def create_app():
         return page("Login", msg + "<form method='post'><input name='username'>"
                     "<input type='password' name='password'><input type='submit' value='Log in'></form>")
 
-    @app.route("/news")  # raw reflection inside an HTML comment that cannot be closed: safe
+    @app.route("/news")
     def news():
         p = request.args.get("page", "1").replace("-", "")
         return page("News", f"<!-- showing page {p} --><p>No news today.</p>")
 
-    @app.route("/profile")  # reflection inside a script, JSON-encoded: safe
+    @app.route("/profile")
     def profile():
         tab = json.dumps(request.args.get("tab", "home")).replace("<", "\\u003c").replace(">", "\\u003e")
         return page("Profile", f"<script>var tab = {tab};</script><p>Your profile.</p>")
 
-    @app.route("/sort")  # SQL injection with a generic error page (no database message)
+    @app.route("/sort")
     def sort():
         order = request.args.get("order", "name")
         if level() == "impossible" and order not in ("name", "id"):
@@ -125,7 +125,7 @@ def create_app():
             return make_response("<html><body><h1>Internal Server Error</h1></body></html>", 500)
         return page("Sorted", "<ul>" + "".join(f"<li>{r[0]}</li>" for r in rows) + "</ul>")
 
-    @app.route("/lookup")  # input validation gives a very different page: safe
+    @app.route("/lookup")
     def lookup():
         code = request.args.get("code", "")
         if not code.isalnum():

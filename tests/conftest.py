@@ -8,8 +8,8 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from testapp.app import create_app  # noqa: E402
-from wsscan.client import HttpClient  # noqa: E402
+from testapp.app import create_app
+from wsscan.client import HttpClient
 
 
 @pytest.fixture(scope="session")

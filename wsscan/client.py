@@ -40,7 +40,7 @@ class HttpClient:
         self.timeout = timeout
         self.forced_cookies = dict(forced_cookies or {})
         self.request_count = 0
-        self.set_cookie_log = []  # list of (url, raw Set-Cookie header)
+        self.set_cookie_log = []
         self.session = requests.Session()
         self.session.headers["User-Agent"] = user_agent
 
@@ -53,7 +53,6 @@ class HttpClient:
         if self.request_count >= self.max_requests:
             raise RequestLimitReached(f"Request limit of {self.max_requests} reached")
         self.request_count += 1
-        # Forced cookies (e.g. DVWA's security level) replace any copy the server set.
         for cookie in list(self.session.cookies):
             if cookie.name in self.forced_cookies:
                 self.session.cookies.clear(cookie.domain, cookie.path, cookie.name)

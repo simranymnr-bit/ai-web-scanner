@@ -1,6 +1,3 @@
-# Demo configuration: scans the tiny test application at three security levels.
-# Start it first:  .venv/bin/python testapp/app.py --port 5055
-# These results only show that the pipeline works. They are NOT project results.
 data_dir: data_testapp
 results_dir: results_testapp
 answer_keys: answer_keys

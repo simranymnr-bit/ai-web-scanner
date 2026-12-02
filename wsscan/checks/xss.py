@@ -5,7 +5,6 @@ from urllib.parse import urlsplit
 
 from wsscan.checks import empty_finding
 
-# Each probe is a template; {m} is replaced by a unique marker such as "wsx3fa9c1".
 PROBES = {
     "plain": "{m}",
     "quotes_angles": "{m}'\"<>",
@@ -42,8 +41,6 @@ def analyse(body, marker, value, is_html):
     count = body.count(marker)
     has_specials = bool(SPECIALS & set(value))
     raw = has_specials and value in body
-    # The marker came back but the special characters did not come back unchanged:
-    # they were encoded (HTML entities, JSON or URL escapes) or removed.
     encoded = has_specials and not raw and count > 0
     if raw:
         pos = body.find(value)

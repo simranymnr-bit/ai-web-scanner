@@ -60,7 +60,7 @@ def cmd_scan(cfg, paths, args):
         sys.exit("No targets matched")
     new = pd.DataFrame(rows)
     new_stats = pd.DataFrame(stats)
-    if args.only and paths.findings.exists():  # keep the results for the other applications
+    if args.only and paths.findings.exists():
         new = pd.concat([read_csv(paths.findings).query("app != @args.only"), new])
         new_stats = pd.concat([read_csv(paths.stats).query("app != @args.only"), new_stats])
     new.to_csv(paths.findings, index=False)
@@ -110,7 +110,6 @@ def cmd_compare(cfg, paths, args):
         log.info("No ZAP findings in %s; run 'wsscan zap-import' first", paths.data)
         return
     keys = load_keys(paths.keys)
-    # Label again with the current answer keys, which may have grown since the import.
     zap_findings = label_findings(pd.concat([read_csv(f) for f in files]).drop(columns=["label", "label_source"]), keys)
     predictions = read_csv(paths.results / evaluation.OUTPUT_FILES["group"][1])
     table = zap.compare_with_zap(zap_findings, predictions, read_csv(paths.stats), keys)

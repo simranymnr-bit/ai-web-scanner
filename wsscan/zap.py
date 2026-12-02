@@ -16,17 +16,16 @@ from wsscan.evaluation import predicted
 from wsscan.keys import normalise_page
 from wsscan.labelling import label_findings
 
-# ZAP plugin id -> (check, probe). Limit the ZAP scan policy to these rules.
 ZAP_RULES = {
-    "40012": ("xss", "xss:zap"),                                   # Cross Site Scripting (Reflected)
-    "40018": ("sqli", "sqli:zap"),                                 # SQL Injection
+    "40012": ("xss", "xss:zap"),
+    "40018": ("sqli", "sqli:zap"),
     "10038": ("header", "header:content-security-policy"),
     "10020": ("header", "header:x-frame-options"),
     "10021": ("header", "header:x-content-type-options"),
     "10063": ("header", "header:permissions-policy"),
     "10035": ("header", "header:strict-transport-security"),
-    "10036": ("header", "header:version-disclosure"),              # Server header version
-    "10037": ("header", "header:version-disclosure"),              # X-Powered-By
+    "10036": ("header", "header:version-disclosure"),
+    "10037": ("header", "header:version-disclosure"),
     "10010": ("cookie", "cookie:httponly"),
     "10011": ("cookie", "cookie:secure"),
     "10054": ("cookie", "cookie:samesite"),

@@ -26,7 +26,7 @@ from wsscan.models import MODEL_NAMES, SEED, fit_predict
 log = logging.getLogger(__name__)
 
 METHODS = ["report_all", "strict_rule", "fixed_severity"] + MODEL_NAMES
-SEVERITY_THRESHOLD = 0.5   # fixed-severity ranking reports medium severity and above
+SEVERITY_THRESHOLD = 0.5
 PROBABILITY_THRESHOLD = 0.5
 OUTPUT_FILES = {
     "group": ("metrics_app_level.csv", "predictions_app_level.csv"),

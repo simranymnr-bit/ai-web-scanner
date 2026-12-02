@@ -31,11 +31,11 @@ from requests.utils import requote_uri
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from wsscan import scanner  # noqa: E402
-from wsscan.client import HttpClient  # noqa: E402
-from wsscan.crawler import DEFAULT_SKIP  # noqa: E402
-from wsscan.keys import load_keys  # noqa: E402
-from wsscan.zap import import_zap_json  # noqa: E402
+from wsscan import scanner
+from wsscan.client import HttpClient
+from wsscan.crawler import DEFAULT_SKIP
+from wsscan.keys import load_keys
+from wsscan.zap import import_zap_json
 
 log = logging.getLogger("run_zap")
 IMAGE = "zaproxy/zap-stable"
@@ -125,7 +125,7 @@ def main():
     data_dir = ROOT / cfg.get("data_dir", "data")
     work_dir = ROOT / cfg.get("results_dir", "results") / "zap"
     work_dir.mkdir(parents=True, exist_ok=True)
-    work_dir.chmod(0o777)  # ZAP runs as a non-root user inside its container
+    work_dir.chmod(0o777)
     keys = load_keys(ROOT / cfg.get("answer_keys", "answer_keys"))
     runs = args.runs or cfg.get("runs", 1)
     stats = []

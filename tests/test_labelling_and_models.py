@@ -50,7 +50,7 @@ def _dataset():
                              "xss" if i % 3 else "sqli", raw_special=int(real),
                              strict=int(real), len_change_ratio=float(rng.random())))
     df = label_findings(pd.DataFrame(rows), KEYS)
-    df["label"] = df["raw_special"].astype("Int64")  # simple, learnable labels for the test
+    df["label"] = df["raw_special"].astype("Int64")
     return df
 
 

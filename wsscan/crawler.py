@@ -9,7 +9,6 @@ from bs4 import BeautifulSoup
 
 from wsscan.client import OffHostRequestError, RequestLimitReached
 
-# Pages that change passwords, upload files, run commands, reset data or end the session.
 DEFAULT_SKIP = [
     r"logout", r"logoff", r"signout", r"setup", r"security\.php", r"csrf", r"captcha",
     r"upload", r"exec", r"passw", r"delete", r"reset", r"/run\b", r"command", r"\bcmd\b",
@@ -22,12 +21,12 @@ DEFAULT_VALUE = "1"
 @dataclass
 class Target:
     """A place where test input can be sent: a link with parameters or a form."""
-    kind: str                  # "link" or "form"
-    page_url: str              # page the target was found on
-    method: str                # GET or POST
-    action: str                # absolute URL without query string
-    defaults: dict             # parameter -> default value
-    testable: list             # parameters that may be tested
+    kind: str
+    page_url: str
+    method: str
+    action: str
+    defaults: dict
+    testable: list
     token_fields: list = field(default_factory=list)
 
     @property
@@ -68,7 +67,6 @@ def parse_forms(html, page_url):
         method = (form.get("method") or "GET").upper()
         method = "POST" if method == "POST" else "GET"
         defaults, testable, tokens = {}, [], []
-        # Keep any query string in the action as fixed defaults.
         for name, value in parse_qsl(urlsplit(action).query, keep_blank_values=True):
             defaults[name] = value
         submit_seen = False
@@ -79,9 +77,9 @@ def parse_forms(html, page_url):
             tag = field_.name
             ftype = (field_.get("type") or ("submit" if tag == "button" else "")).lower()
             if tag == "input" and ftype in ("password", "file"):
-                continue  # never tested, never sent
+                continue
             if ftype in ("submit", "image"):
-                if not submit_seen:  # only the first submit button, like a browser click
+                if not submit_seen:
                     defaults[name] = field_.get("value", name)
                     submit_seen = True
                 continue
@@ -125,7 +123,7 @@ class Crawler:
         self.max_depth = max_depth
         self.max_pages = max_pages
         self.skip = [re.compile(p, re.I) for p in DEFAULT_SKIP + list(skip_patterns or [])]
-        self.pages = {}     # url -> Response
+        self.pages = {}
         self.targets = []
 
     def should_skip(self, url):

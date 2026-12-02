@@ -25,10 +25,10 @@ from werkzeug.serving import make_server
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from testapp.app import create_app as create_testapp  # noqa: E402
-from wsscan.report_app import create_app as create_report  # noqa: E402
-from wsscan.safety import UnsafeTargetError, ensure_safe_target  # noqa: E402
-from wsscan.scoring import report_rows  # noqa: E402
+from testapp.app import create_app as create_testapp
+from wsscan.report_app import create_app as create_report
+from wsscan.safety import UnsafeTargetError, ensure_safe_target
+from wsscan.scoring import report_rows
 
 log = logging.getLogger("demo")
 TESTAPP_PORT = 5055

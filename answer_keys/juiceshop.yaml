@@ -1,17 +1,7 @@
-# Answer key for OWASP Juice Shop 20.4.0-SNAPSHOT (bkimminich/juice-shop,
-# digest sha256:877fc77b12d7...). Juice Shop has no security levels, so the
-# level is "default". Same labelling rule as answer_keys/dvwa.yaml.
 app: juiceshop
 levels: [default]
 entries:
-  # The product search API builds its SQL query from the q parameter
-  # (used by the "Union SQL Injection" and "Database Schema" challenges).
   - {page: /rest/products/search, param: q, type: sqli, vulnerable_levels: [default]}
-  # Juice Shop's search XSS challenges are DOM-based (in the browser), which
-  # this scanner does not test. Add any server-side reflections you confirm.
-  # Endpoints checked by hand and found safe for XSS and SQL injection:
-  # Sequelize builds these queries with bound parameters, the responses are
-  # JSON, and the redirect error page HTML-encodes the value.
   - {page: /rest/user/security-question, param: email, type: sqli, vulnerable_levels: []}
   - {page: /api/Challenges/, param: name, type: sqli, vulnerable_levels: []}
   - {page: /api/Products, param: name, type: sqli, vulnerable_levels: []}

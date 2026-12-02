@@ -17,8 +17,6 @@ def test_xss_encoded_reflection_is_not_strict(client_for, testapp_url):
     findings = xss.check_target(client_for("impossible"), _target(testapp_url, "/search?q=hello"), "q")
     assert findings and not any(f["strict"] for f in findings)
     assert any(f["encoded_special"] for f in findings)
-    # Inside a JSON-encoded script string only the harmless single quote comes back
-    # raw: the strict rule flags it, which is the kind of false alarm the model should learn.
     script = xss.check_target(client_for("low"), _target(testapp_url, "/profile?tab=home"), "tab")
     assert script and all(f["context"] == "script" for f in script)
     assert {f["probe"] for f in script if f["strict"]} == {"xss:attr_break_single"}
@@ -44,8 +42,8 @@ def test_missing_headers_and_version_are_reported(client_for, testapp_url):
     probes = {f["probe"] for f in headers.check_headers(crawler.pages)}
     assert "header:content-security-policy" in probes
     assert "header:version-disclosure" in probes
-    assert "header:x-content-type-options" not in probes   # the test app sends nosniff
-    assert "header:strict-transport-security" not in probes  # only expected over HTTPS
+    assert "header:x-content-type-options" not in probes
+    assert "header:strict-transport-security" not in probes
 
 
 def test_cookie_flags_are_checked():

@@ -1,4 +1,3 @@
-# Answer key for the tiny test application in testapp/app.py.
 app: testapp
 levels: [low, medium, impossible]
 entries:

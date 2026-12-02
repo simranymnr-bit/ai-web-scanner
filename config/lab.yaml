@@ -1,26 +1,18 @@
-# Lab configuration for the real experiments. Start the lab first:
-#   docker compose up -d
-# Check every URL, login and endpoint against the versions you run, and record
-# those versions in the report (Table 3.1).
 data_dir: data
 results_dir: results
 answer_keys: answer_keys
-runs: 3            # each scan is repeated and its time averaged (Section 3.7)
+runs: 3
 
 dvwa_common: &dvwa
   app: dvwa
   start_url: "http://127.0.0.1:4280/index.php"
-  zap_base: "http://dvwa"             # address ZAP uses inside the Docker network
+  zap_base: "http://dvwa"
   login:
     url: /login.php
-    # DVWA's default lab login. The hidden user_token is read from the form.
     fields: {username: admin, password: password, Login: Login}
   max_depth: 3
   max_pages: 80
-  # Opened by a JavaScript pop-up on the SQL injection page, so the crawler cannot find it.
   extra_urls: [/vulnerabilities/sqli/session-input.php]
-  # Pages DVWA must never touch on top of the built-in skip list
-  # (logout, setup, security.php, csrf, captcha, upload, exec ...).
   skip: ["login\\.php", "phpinfo", "instructions", "about\\.php"]
 
 targets:
@@ -29,24 +21,18 @@ targets:
   - {<<: *dvwa, level: high,       cookies: {security: high}}
   - {<<: *dvwa, level: impossible, cookies: {security: impossible}}
 
-  # Juice Shop is a single-page application: a crawler that only reads HTML
-  # sees almost nothing, so its API endpoints are listed directly.
   - app: juiceshop
     level: default
     start_url: "http://127.0.0.1:3000/"
     zap_base: "http://juiceshop:3000"
     extra_urls:
-      - /rest/products/search?q=apple                 # SQL injection (challenge)
+      - /rest/products/search?q=apple
       - /rest/user/security-question?email=jim@juice-sh.op
       - /api/Challenges/?name=Score%20Board
       - /api/Products?name=apple
-      - /redirect?to=home                              # not an allowed target: error page
+      - /redirect?to=home
     max_depth: 1
 
-  # WebGoat needs a user: register one in the browser first and put it here.
-  # Lesson forms are built by JavaScript, so the crawler cannot see them. The
-  # endpoints below were taken from the lesson HTML and classes inside
-  # webgoat.jar (image webgoat/webgoat, digest sha256:95c23e70502d...).
   - app: webgoat
     level: default
     start_url: "http://127.0.0.1:8080/WebGoat/start.mvc"

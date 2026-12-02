@@ -1,7 +1,5 @@
 """The three groups of checks and the fixed severity of each finding type."""
 
-# Fixed severity (0-1) of each finding type. Used by the rule-based ranking
-# and multiplied by the model's probability to give the risk score.
 SEVERITY = {
     "xss": 0.8,
     "sqli": 1.0,
